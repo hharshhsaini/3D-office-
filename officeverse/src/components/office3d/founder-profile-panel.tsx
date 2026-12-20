@@ -25,6 +25,7 @@ import { addDays, formatDateTime, formatDay, formatMinutes } from "@/lib/dates";
 import { TASK_STATUS } from "@/lib/labels";
 import type { TaskStatus } from "@/lib/database.types";
 import type { FounderProfile, FounderReport, FounderTask } from "./founder-profile-types";
+import { LinkedText } from "@/components/ui/linked-text";
 
 type Tab = "today" | "recent" | "history" | "profile";
 type Load = { id: string; data: FounderProfile | null; error: string | null; loading: boolean };
@@ -266,7 +267,7 @@ function RecentTab({ data }: { data: FounderProfile }) {
                       <ChevronDown className={cn("size-4 text-ink-500 transition-transform", isOpen && "rotate-180")} aria-hidden />
                     </span>
                   </div>
-                  {r.summary ? <p className={cn("mt-1.5 text-sm text-ink-300", !isOpen && "line-clamp-2")}>{r.summary}</p> : null}
+                  {r.summary ? <p className={cn("mt-1.5 text-sm text-ink-300", !isOpen && "line-clamp-2")}><LinkedText text={r.summary} /></p> : null}
                   <p className="mt-1.5 text-xs text-ink-500">
                     {r.tasks.length} task{r.tasks.length === 1 ? "" : "s"}
                     {(["completed", "in_progress", "blocked"] as TaskStatus[]).map((s) => (counts[s] ? ` · ${counts[s]} ${TASK_STATUS[s].label.toLowerCase()}` : ""))}
@@ -512,8 +513,8 @@ function ReportDetail({ report, timezone, compact }: { report: FounderReport; ti
       ) : null}
       {report.summary ? (
         <div>
-          <SectionTitle>Summary</SectionTitle>
-          <p className="whitespace-pre-line text-sm leading-relaxed text-ink-200">{report.summary}</p>
+          <SectionTitle>Update</SectionTitle>
+          <p className="whitespace-pre-line text-sm leading-relaxed text-ink-200"><LinkedText text={report.summary} /></p>
         </div>
       ) : null}
       <TaskGroups tasks={report.tasks} />
@@ -564,7 +565,7 @@ const GROUP_ORDER: TaskStatus[] = ["completed", "in_progress", "blocked", "not_s
 
 function TaskGroups({ tasks }: { tasks: FounderTask[] }) {
   const [open, setOpen] = useState<string | null>(null);
-  if (!tasks.length) return <Empty>No tasks in this report.</Empty>;
+  if (!tasks.length) return null; // reports are a message and files now; tasks only on older ones
   return (
     <div className="space-y-4">
       {GROUP_ORDER.map((status) => {

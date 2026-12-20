@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Search, Users } from "lucide-react";
+import { Users } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
-import { buttonClass } from "@/components/ui/button";
-import { cn } from "@/components/ui/cn";
+import { DirectoryFilters } from "@/components/directory/directory-filters";
 import { EmptyState } from "@/components/ui/empty-state";
-import { inputBaseClass } from "@/components/ui/field";
 import { PageHeader } from "@/components/ui/page-header";
 import { isAdmin, requireActiveViewer } from "@/lib/auth";
 import { isIsoDate, todayIn } from "@/lib/dates";
@@ -55,8 +53,6 @@ export default async function DirectoryPage({ searchParams }: PageProps<"/direct
     return true;
   });
   const urls = await signedUrls(supabase, BUCKETS.avatars, filtered.map((p) => p.avatar_path));
-  const filtering = Boolean(q || dept || reportFilter || reportDate !== today);
-  const control = cn(inputBaseClass, "h-9 py-0");
   // when reports are founders-only, colleagues can't tell who reported: don't pretend nobody did
   const showReports = admin || settings.report_visibility !== "admins_only";
 
@@ -64,40 +60,7 @@ export default async function DirectoryPage({ searchParams }: PageProps<"/direct
     <>
       <PageHeader title="Team" description={`${people.length} ${people.length === 1 ? "person" : "people"}`} />
 
-      <form action="/directory" className="mb-4 flex flex-wrap items-center gap-2">
-        <label className="relative min-w-56 flex-1 sm:max-w-xs">
-          <span className="sr-only">Search</span>
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-500" aria-hidden />
-          <input name="q" defaultValue={q} placeholder="Search name or role" className={cn(control, "w-full pl-9")} />
-        </label>
-        <select name="department" defaultValue={dept} aria-label="Team" className={control}>
-          <option value="">All teams</option>
-          {departments.map((d) => (
-            <option key={d.id} value={d.id}>
-              {d.name}
-            </option>
-          ))}
-        </select>
-        {admin ? (
-          <>
-            <select name="report" defaultValue={reportFilter} aria-label="Report status" className={control}>
-              <option value="">Any report</option>
-              <option value="submitted">Submitted</option>
-              <option value="draft">Draft only</option>
-              <option value="missing">No report</option>
-            </select>
-            <input type="date" name="date" defaultValue={reportDate} max={today} aria-label="Report date" className={control} />
-          </>
-        ) : null}
-        <button type="submit" className={buttonClass("secondary", "sm", "h-9")}>
-          Filter
-        </button>
-        {filtering ? (
-          <Link href="/directory" className={buttonClass("ghost", "sm", "h-9")}>
-            Clear
-          </Link>
-        ) : null}
-      </form>
+      <DirectoryFilters key={`${dept}|${reportFilter}|${reportDate}`} departments={departments} admin={admin} today={today} />
 
       {filtered.length === 0 ? (
         <EmptyState icon={<Users className="size-8" />} title="No one matches" />
