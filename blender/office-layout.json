@@ -1,0 +1,2722 @@
+{
+  "meta": {
+    "name": "Spacewire Tech office",
+    "units": "metres",
+    "axes": "x = east, z = south, y = up; origin = north-west inner corner of the office",
+    "blender": "X = x, Y = -z, Z = y (glTF export with +Y up gives back these coordinates)",
+    "facingDeg": "0 = faces north, 90 = west, 180 = south, -90 = east",
+    "source": "src/config/office.ts (regenerate with: npm run export:layout)"
+  },
+  "shell": {
+    "ceilingHeight": 2.85,
+    "exteriorWall": 0.25,
+    "interiorWall": 0.12,
+    "office": {
+      "width": 13.2,
+      "length": 19.4
+    },
+    "grid": {
+      "cabinsEast": 3.7,
+      "corridorEast": 5.2,
+      "eatingWest": 5.2,
+      "serviceWest": 6.85,
+      "washroomWest": 8.45,
+      "serviceNorth": 10.5,
+      "receptionNorth": 14,
+      "smallCabinSouth": 15.75
+    }
+  },
+  "areas": [
+    {
+      "id": "hr",
+      "name": "HR & Finance",
+      "rect": {
+        "x0": 0,
+        "x1": 3.7,
+        "z0": 0,
+        "z1": 3.5
+      },
+      "floor": "carpet",
+      "label": true,
+      "view": {
+        "x": 4.1,
+        "z": 2.8,
+        "yawDeg": 90
+      }
+    },
+    {
+      "id": "founders",
+      "name": "Founders",
+      "rect": {
+        "x0": 0,
+        "x1": 3.7,
+        "z0": 3.5,
+        "z1": 7
+      },
+      "floor": "carpet",
+      "label": true,
+      "view": {
+        "x": 4.1,
+        "z": 6.3,
+        "yawDeg": 90
+      }
+    },
+    {
+      "id": "tech",
+      "name": "Tech",
+      "rect": {
+        "x0": 0,
+        "x1": 3.7,
+        "z0": 7,
+        "z1": 10.5
+      },
+      "floor": "carpet",
+      "label": true,
+      "view": {
+        "x": 4.1,
+        "z": 9.8,
+        "yawDeg": 90
+      }
+    },
+    {
+      "id": "actors",
+      "name": "Actors",
+      "rect": {
+        "x0": 0,
+        "x1": 3.7,
+        "z0": 10.5,
+        "z1": 14
+      },
+      "floor": "wood",
+      "label": true,
+      "view": {
+        "x": 4.1,
+        "z": 13.3,
+        "yawDeg": 90
+      }
+    },
+    {
+      "id": "corridor",
+      "name": "Cabin corridor",
+      "rect": {
+        "x0": 3.7,
+        "x1": 5.2,
+        "z0": 0,
+        "z1": 14
+      },
+      "floor": "tile"
+    },
+    {
+      "id": "workspace",
+      "name": "Open workspace",
+      "rect": {
+        "x0": 5.2,
+        "x1": 13.2,
+        "z0": 0,
+        "z1": 10.5
+      },
+      "floor": "wood",
+      "view": {
+        "x": 4.45,
+        "z": 10.2,
+        "yawDeg": -25
+      }
+    },
+    {
+      "id": "eating",
+      "name": "Eating area",
+      "rect": {
+        "x0": 5.2,
+        "x1": 8.45,
+        "z0": 10.5,
+        "z1": 14
+      },
+      "floor": "tile",
+      "label": true,
+      "view": {
+        "x": 5,
+        "z": 11,
+        "yawDeg": -120
+      }
+    },
+    {
+      "id": "washroom",
+      "name": "Washroom",
+      "rect": {
+        "x0": 8.45,
+        "x1": 13.2,
+        "z0": 10.5,
+        "z1": 14
+      },
+      "floor": "tile",
+      "label": true
+    },
+    {
+      "id": "reception",
+      "name": "Reception",
+      "rect": {
+        "x0": 0,
+        "x1": 6.85,
+        "z0": 14,
+        "z1": 19.4
+      },
+      "floor": "tile",
+      "label": true,
+      "view": {
+        "x": 6.3,
+        "z": 18.3,
+        "yawDeg": 90
+      }
+    },
+    {
+      "id": "small-cabin",
+      "name": "Small cabin",
+      "rect": {
+        "x0": 5.2,
+        "x1": 6.85,
+        "z0": 14,
+        "z1": 15.75
+      },
+      "floor": "tile",
+      "label": true,
+      "view": {
+        "x": 5.75,
+        "z": 16.5,
+        "yawDeg": 20
+      }
+    }
+  ],
+  "excludedStairs": {
+    "x0": 6.85,
+    "x1": 13.2,
+    "z0": 14,
+    "z1": 19.4
+  },
+  "cabins": [
+    {
+      "id": "hr",
+      "name": "HR & Finance",
+      "z0": 0,
+      "z1": 3.5,
+      "monitors": 0,
+      "kind": "team"
+    },
+    {
+      "id": "founders",
+      "name": "Founders",
+      "z0": 3.5,
+      "z1": 7,
+      "monitors": 0,
+      "kind": "team"
+    },
+    {
+      "id": "tech",
+      "name": "Tech",
+      "z0": 7,
+      "z1": 10.5,
+      "monitors": 3,
+      "kind": "team"
+    },
+    {
+      "id": "actors",
+      "name": "Actors",
+      "z0": 10.5,
+      "z1": 14,
+      "monitors": 0,
+      "kind": "studio"
+    }
+  ],
+  "cabinDoor": {
+    "width": 0.95,
+    "fromSouth": 0.2
+  },
+  "walls": [
+    {
+      "id": "north",
+      "from": [
+        -0.25,
+        0
+      ],
+      "to": [
+        13.45,
+        0
+      ],
+      "thickness": 0.25,
+      "exterior": true,
+      "body": "left",
+      "openings": [
+        {
+          "from": 7.75,
+          "to": 8.95,
+          "bottom": 0.9,
+          "top": 2.3,
+          "kind": "window",
+          "blinds": true
+        },
+        {
+          "from": 11.2,
+          "to": 12.4,
+          "bottom": 0.9,
+          "top": 2.3,
+          "kind": "window",
+          "blinds": true
+        }
+      ]
+    },
+    {
+      "id": "west",
+      "from": [
+        0,
+        0
+      ],
+      "to": [
+        0,
+        19.4
+      ],
+      "thickness": 0.25,
+      "exterior": true,
+      "body": "right",
+      "openings": [
+        {
+          "from": 1.6,
+          "to": 3,
+          "bottom": 0.9,
+          "top": 2.3,
+          "kind": "window",
+          "blinds": true,
+          "blindsUp": false,
+          "blindsDown": true,
+          "blindColor": "#a3a5a1"
+        },
+        {
+          "from": 5.6,
+          "to": 6.8,
+          "bottom": 0.9,
+          "top": 2.3,
+          "kind": "window",
+          "blinds": true,
+          "blindsUp": false,
+          "blindsDown": true
+        },
+        {
+          "from": 8.95,
+          "to": 10.05,
+          "bottom": 0.9,
+          "top": 2.3,
+          "kind": "window",
+          "blinds": true,
+          "blindsUp": false,
+          "casement": true
+        },
+        {
+          "from": 11.45,
+          "to": 13.05,
+          "bottom": 0.9,
+          "top": 2.3,
+          "kind": "window",
+          "blinds": true,
+          "blindsUp": true
+        },
+        {
+          "from": 15.05,
+          "to": 16.25,
+          "bottom": 0.85,
+          "top": 2.15,
+          "kind": "window",
+          "blinds": true,
+          "casement": true
+        }
+      ]
+    },
+    {
+      "id": "east",
+      "from": [
+        13.2,
+        0
+      ],
+      "to": [
+        13.2,
+        14
+      ],
+      "thickness": 0.25,
+      "exterior": true,
+      "body": "left",
+      "openings": [
+        {
+          "from": 3,
+          "to": 4.2,
+          "bottom": 0.9,
+          "top": 2.3,
+          "kind": "window",
+          "blinds": true
+        },
+        {
+          "from": 6.4,
+          "to": 7.6,
+          "bottom": 0.9,
+          "top": 2.3,
+          "kind": "window",
+          "blinds": true
+        }
+      ]
+    },
+    {
+      "id": "south",
+      "from": [
+        -0.25,
+        19.4
+      ],
+      "to": [
+        7.1,
+        19.4
+      ],
+      "thickness": 0.25,
+      "exterior": true,
+      "body": "right",
+      "openings": [
+        {
+          "from": 0.7,
+          "to": 3.4,
+          "bottom": 0.45,
+          "top": 2.66,
+          "kind": "window",
+          "panes": 2,
+          "transom": 1.3
+        },
+        {
+          "from": 3.9,
+          "to": 6.7,
+          "bottom": 0.45,
+          "top": 2.66,
+          "kind": "window",
+          "panes": 2,
+          "transom": 1.3
+        }
+      ]
+    },
+    {
+      "id": "reception-east",
+      "from": [
+        6.85,
+        14
+      ],
+      "to": [
+        6.85,
+        19.4
+      ],
+      "thickness": 0.25,
+      "exterior": true,
+      "body": "left",
+      "openings": [
+        {
+          "from": 3.55,
+          "to": 5.05,
+          "top": 2.4,
+          "kind": "door"
+        }
+      ]
+    },
+    {
+      "id": "washroom-south",
+      "from": [
+        6.85,
+        14
+      ],
+      "to": [
+        13.2,
+        14
+      ],
+      "thickness": 0.25,
+      "exterior": true,
+      "body": "right"
+    },
+    {
+      "id": "actors-reception",
+      "from": [
+        0,
+        14
+      ],
+      "to": [
+        3.7,
+        14
+      ],
+      "thickness": 0.12,
+      "body": "center"
+    },
+    {
+      "id": "eating-smallcabin",
+      "from": [
+        5.2,
+        14
+      ],
+      "to": [
+        6.85,
+        14
+      ],
+      "thickness": 0.12,
+      "body": "center"
+    },
+    {
+      "id": "washroom-west",
+      "from": [
+        8.45,
+        10.5
+      ],
+      "to": [
+        8.45,
+        14
+      ],
+      "thickness": 0.12,
+      "body": "center",
+      "openings": [
+        {
+          "from": 2.5,
+          "to": 3.35,
+          "top": 2.1,
+          "kind": "door"
+        }
+      ]
+    },
+    {
+      "id": "washroom-north",
+      "from": [
+        6.85,
+        10.5
+      ],
+      "to": [
+        13.2,
+        10.5
+      ],
+      "thickness": 0.12,
+      "body": "center"
+    }
+  ],
+  "glass": [
+    {
+      "id": "hr-front",
+      "from": [
+        3.7,
+        0
+      ],
+      "to": [
+        3.7,
+        3.5
+      ],
+      "botanical": true,
+      "door": {
+        "from": 1.25,
+        "to": 2.2,
+        "hinge": "to",
+        "auto": true,
+        "sliding": true
+      }
+    },
+    {
+      "id": "founders-front",
+      "from": [
+        3.7,
+        3.5
+      ],
+      "to": [
+        3.7,
+        7
+      ],
+      "botanical": true,
+      "door": {
+        "from": 1.25,
+        "to": 2.2,
+        "hinge": "to",
+        "auto": true,
+        "sliding": true
+      }
+    },
+    {
+      "id": "tech-front",
+      "from": [
+        3.7,
+        7
+      ],
+      "to": [
+        3.7,
+        10.5
+      ],
+      "botanical": true,
+      "door": {
+        "from": 1.25,
+        "to": 2.2,
+        "hinge": "to",
+        "auto": true,
+        "sliding": true
+      }
+    },
+    {
+      "id": "actors-front",
+      "from": [
+        3.7,
+        10.5
+      ],
+      "to": [
+        3.7,
+        14
+      ],
+      "botanical": true,
+      "filmTop": 1.9,
+      "door": {
+        "from": 2.35,
+        "to": 3.3,
+        "hinge": "to",
+        "auto": true,
+        "sliding": false
+      }
+    },
+    {
+      "id": "founders-divider",
+      "from": [
+        0,
+        3.5
+      ],
+      "to": [
+        3.7,
+        3.5
+      ],
+      "botanical": true
+    },
+    {
+      "id": "tech-divider",
+      "from": [
+        0,
+        7
+      ],
+      "to": [
+        3.7,
+        7
+      ],
+      "botanical": true
+    },
+    {
+      "id": "actors-divider",
+      "from": [
+        0,
+        10.5
+      ],
+      "to": [
+        3.7,
+        10.5
+      ],
+      "botanical": true
+    },
+    {
+      "id": "smallcabin-west",
+      "from": [
+        5.2,
+        14
+      ],
+      "to": [
+        5.2,
+        15.75
+      ]
+    },
+    {
+      "id": "smallcabin-south",
+      "from": [
+        5.2,
+        15.75
+      ],
+      "to": [
+        6.85,
+        15.75
+      ],
+      "door": {
+        "from": 0.15,
+        "to": 0.95,
+        "hinge": "from",
+        "auto": true,
+        "botanical": true
+      }
+    }
+  ],
+  "mainEntrance": {
+    "z0": 17.55,
+    "z1": 19.05,
+    "height": 2.4,
+    "leafWidth": 0.95
+  },
+  "washroomDoor": {
+    "z0": 13,
+    "z1": 13.85,
+    "height": 2.1
+  },
+  "reception": {
+    "desk": {
+      "center": [
+        1.2,
+        17.7
+      ],
+      "length": 2.8,
+      "depth": 0.75,
+      "height": 1.1,
+      "workSurfaceHeight": 0.75,
+      "leftEndWidth": 0.32,
+      "rightEndWidth": 0.48,
+      "toeKickHeight": 0.09,
+      "toeKickRecess": 0.06
+    },
+    "logoPanel": {
+      "centerZ": 17.7,
+      "width": 2.6,
+      "markHeight": 0.52,
+      "markY": 1.8,
+      "wordmarkCapHeight": 0.12,
+      "wordmarkY": 1.34
+    },
+    "pendants": {
+      "count": 0,
+      "spacing": 0.7,
+      "distanceFromWall": 0.5,
+      "bottomY": 2.18
+    },
+    "redWall": {
+      "x0": 0.12,
+      "x1": 3.55,
+      "bottomY": 0.3,
+      "topY": 2.45,
+      "depth": 0.45,
+      "logoHeight": 1,
+      "logoY": 1.55,
+      "cushions": 3
+    },
+    "floorPlants": [
+      [
+        1.9,
+        16.05
+      ],
+      [
+        1.9,
+        19.12
+      ]
+    ],
+    "plantPots": [
+      "#efede8",
+      "#e8a7b4"
+    ],
+    "deskStyle": {
+      "upperBand": 0.3,
+      "returnTo": 0.35,
+      "returnDepth": 0.32
+    },
+    "woodWall": {
+      "z0": 16.3,
+      "ceilingTo": 6.85,
+      "ceilingY": 2.66,
+      "ledZ": [
+        16.62,
+        16.98
+      ],
+      "logoZ": 18.1,
+      "logoHeight": 1.4,
+      "logoY": 1.75,
+      "sheet": 1.22,
+      "coveWidth": 0.3,
+      "cctv": [
+        3.4,
+        18.5
+      ]
+    },
+    "splitAc": {
+      "z": 15.65,
+      "y": 2.5
+    },
+    "wallPaint": "#c3c5c3",
+    "floorTile": "#a8a7a2",
+    "linearLed": {
+      "from": [
+        6.2,
+        16.05
+      ],
+      "to": [
+        3.2,
+        16.05
+      ]
+    },
+    "downlights": []
+  },
+  "smallCabin": {
+    "table": {
+      "x": 6.35,
+      "z": 14.6,
+      "diameter": 0.55
+    },
+    "chair": {
+      "x": 5.8,
+      "z": 14.85,
+      "facingDeg": -70
+    },
+    "stripe": {
+      "bottom": 1.05,
+      "top": 1.6,
+      "color": "#a3122e"
+    }
+  },
+  "actorsStudio": {
+    "foamTop": 2,
+    "foamDepth": 0.05,
+    "frontFoam": true,
+    "southSplitX": 2,
+    "wainscotTop": 1,
+    "sofa": {
+      "x0": 0.95,
+      "x1": 3.05,
+      "z0": 10.62,
+      "z1": 11.47
+    },
+    "beanBag": {
+      "x": 0.6,
+      "z": 13.35,
+      "radius": 0.42
+    },
+    "softbox": {
+      "x": 0.55,
+      "z": 11.3,
+      "facingDeg": -115
+    },
+    "splitAc": {
+      "z": 12.95,
+      "y": 2.52
+    }
+  },
+  "teamRooms": {
+    "tech": {
+      "rows": [
+        {
+          "wall": "north",
+          "x0": 0.06,
+          "x1": 3.62,
+          "seats": 3,
+          "monitors": true
+        },
+        {
+          "wall": "south",
+          "x0": 0.36,
+          "x1": 3.62,
+          "seats": 3,
+          "monitors": false
+        }
+      ],
+      "lining": [
+        "north",
+        "south"
+      ],
+      "door": {
+        "from": 1.25,
+        "width": 0.95
+      },
+      "columns": [
+        {
+          "x0": 0,
+          "x1": 0.32,
+          "z0": 10.12,
+          "z1": 10.5
+        }
+      ],
+      "window": {
+        "z0": 8.95,
+        "z1": 10.05
+      },
+      "casement": true,
+      "whiteboard": {
+        "z0": 7.2,
+        "z1": 8.85,
+        "bottom": 0.95,
+        "top": 2.1,
+        "table": true
+      },
+      "splitAc": {
+        "z": 9.35,
+        "y": 2.48
+      },
+      "conduitZ": 8.75
+    },
+    "hr": {
+      "rows": [
+        {
+          "wall": "north",
+          "x0": 0.36,
+          "x1": 3.62,
+          "seats": 3,
+          "monitors": false
+        },
+        {
+          "wall": "south",
+          "x0": 0.36,
+          "x1": 3.1,
+          "seats": 3,
+          "monitors": false
+        }
+      ],
+      "lining": [
+        "south"
+      ],
+      "paint": "#c6c7c3",
+      "door": {
+        "from": 1.25,
+        "width": 0.95
+      },
+      "columns": [
+        {
+          "x0": 0,
+          "x1": 0.32,
+          "z0": 0,
+          "z1": 0.34
+        },
+        {
+          "x0": 0,
+          "x1": 0.22,
+          "z0": 3.12,
+          "z1": 3.5
+        }
+      ],
+      "window": {
+        "z0": 1.6,
+        "z1": 3
+      },
+      "blindDown": true,
+      "blindColor": "#a3a5a1",
+      "whiteboard": {
+        "z0": 0.42,
+        "z1": 1.45,
+        "bottom": 1.05,
+        "top": 1.8
+      },
+      "splitAc": {
+        "z": 2.05,
+        "y": 2.48
+      },
+      "conduitZ": 1.75,
+      "tv": {
+        "x0": 1.05,
+        "x1": 2.28,
+        "bottom": 1.35,
+        "top": 2.06
+      },
+      "photos": [
+        {
+          "x": 0.62,
+          "y": 1.88,
+          "w": 0.2,
+          "h": 0.27
+        },
+        {
+          "x": 0.5,
+          "y": 1.55,
+          "w": 0.2,
+          "h": 0.27
+        }
+      ],
+      "beanBag": {
+        "x": 0.45,
+        "z": 1.76,
+        "radius": 0.4
+      },
+      "cabinet": {
+        "x0": 3.15,
+        "x1": 3.6,
+        "z0": 2.99,
+        "z1": 3.44,
+        "height": 0.72
+      }
+    },
+    "founders": {
+      "rows": [
+        {
+          "wall": "south",
+          "x0": 0.75,
+          "x1": 3,
+          "z0": 4.65,
+          "seats": 2,
+          "monitors": false
+        },
+        {
+          "wall": "north",
+          "x0": 0.75,
+          "x1": 3,
+          "z0": 5.25,
+          "seats": 2,
+          "monitors": false
+        }
+      ],
+      "lining": [
+        "north",
+        "south"
+      ],
+      "paint": "#c6c7c3",
+      "door": {
+        "from": 1.25,
+        "width": 0.95
+      },
+      "columns": [
+        {
+          "x0": 0,
+          "x1": 0.3,
+          "z0": 5.1,
+          "z1": 5.45
+        }
+      ],
+      "window": {
+        "z0": 5.6,
+        "z1": 6.8
+      },
+      "blindDown": true,
+      "whiteboard": {
+        "z0": 3.72,
+        "z1": 4.98,
+        "bottom": 1,
+        "top": 1.95
+      },
+      "splitAc": {
+        "z": 6.2,
+        "y": 2.48
+      },
+      "conduitZ": 4.4,
+      "lights": "centre",
+      "ultrawide": {
+        "x": 1.08,
+        "z": 5.33,
+        "facingDeg": 180
+      },
+      "glassWriting": {
+        "z0": 3.75,
+        "z1": 4.65,
+        "bottom": 1.45,
+        "top": 2.25
+      }
+    }
+  },
+  "teamRoomStyle": {
+    "desk": {
+      "depth": 0.6,
+      "height": 0.74
+    },
+    "wallFinish": 0.03,
+    "wainscotTop": 1.3,
+    "fabricTop": 2.7,
+    "bulkhead": {
+      "width": 0.35,
+      "drop": 0.15
+    },
+    "lightY": 2.45
+  },
+  "cabinFurniture": {
+    "desk": {
+      "width": 1.8,
+      "depth": 0.75,
+      "height": 0.75,
+      "offsetX": 1.85,
+      "offsetZ": 0
+    },
+    "staffChairs": 2,
+    "visitorChairs": 1,
+    "plant": {
+      "x": 0.45,
+      "fromNorth": 0.45
+    }
+  },
+  "benches": [
+    {
+      "id": "ve-1",
+      "group": "Video Editors",
+      "center": [
+        7.8,
+        0.78
+      ],
+      "seatsPerSide": 2
+    },
+    {
+      "id": "ve-2",
+      "group": "Video Editors",
+      "center": [
+        11.25,
+        0.78
+      ],
+      "seatsPerSide": 2
+    },
+    {
+      "id": "ai-1",
+      "group": "AI Video Makers / Marketing Team",
+      "center": [
+        7.4,
+        9.66
+      ],
+      "seatsPerSide": 2
+    },
+    {
+      "id": "ai-2",
+      "group": "AI Video Makers / Marketing Team",
+      "center": [
+        11.55,
+        9.66
+      ],
+      "seatsPerSide": 2
+    }
+  ],
+  "bench": {
+    "seatWidth": 0.78,
+    "deskDepth": 0.6,
+    "height": 0.75
+  },
+  "planterWorkstation": {
+    "planter": {
+      "x0": 8.425,
+      "x1": 10.625,
+      "z0": 4.6,
+      "z1": 5.8,
+      "rimHeight": 1.05,
+      "rimWidth": 0.06
+    },
+    "tables": {
+      "north": 0.6,
+      "south": 0.6,
+      "west": 0.6,
+      "east": 0.6
+    },
+    "chairs": {
+      "north": 4,
+      "south": 4,
+      "west": 2,
+      "east": 2
+    }
+  },
+  "eatingArea": {
+    "island": {
+      "x0": 5.95,
+      "x1": 6.75,
+      "z0": 11,
+      "z1": 12.9,
+      "height": 1,
+      "overhang": 0.25
+    },
+    "stools": 3,
+    "kitchenette": {
+      "z0": 10.62,
+      "z1": 12.85,
+      "depth": 0.6,
+      "height": 0.9
+    },
+    "fridge": {
+      "z0": 10.62,
+      "z1": 11.22
+    },
+    "pendants": {
+      "x": 6.35,
+      "z": [
+        11.45,
+        11.95,
+        12.45
+      ],
+      "bottomY": 1.95
+    }
+  },
+  "workspacePlants": [
+    [
+      9.82,
+      0.35
+    ],
+    [
+      9.47,
+      10.15
+    ]
+  ],
+  "whiteboard": {
+    "x0": 3.95,
+    "x1": 6.15,
+    "bottom": 0.95,
+    "top": 2.2
+  },
+  "northTable": {
+    "x0": 4.25,
+    "x1": 5.85,
+    "z0": 0.05,
+    "z1": 0.75,
+    "height": 0.75,
+    "chairs": 2
+  },
+  "decorShelf": {
+    "x0": 5.25,
+    "x1": 6.85,
+    "z0": 10.44,
+    "z1": 10.8,
+    "height": 2.4
+  },
+  "mural": {
+    "x0": 5.2,
+    "x1": 13.2,
+    "z": 10.5
+  },
+  "eastPillar": {
+    "x0": 12.8,
+    "x1": 13.2,
+    "z0": 5.05,
+    "z1": 5.55
+  },
+  "cupboards": {
+    "depth": 0.45,
+    "height": 0.8,
+    "unitWidth": 0.76,
+    "runs": [
+      {
+        "z0": 0,
+        "z1": 5.05
+      }
+    ]
+  },
+  "ceiling": {
+    "greenSections": [
+      {
+        "x0": 5.6,
+        "x1": 12.8,
+        "z0": 0.35,
+        "z1": 3.4
+      },
+      {
+        "x0": 6.6,
+        "x1": 12,
+        "z0": 3.7,
+        "z1": 7.2
+      },
+      {
+        "x0": 5.6,
+        "x1": 12.8,
+        "z0": 7.6,
+        "z1": 10.2
+      }
+    ],
+    "spherePendants": [
+      [
+        7.5,
+        0.7
+      ],
+      [
+        8.1,
+        1.3
+      ],
+      [
+        10.95,
+        0.7
+      ],
+      [
+        11.55,
+        1.3
+      ],
+      [
+        9,
+        5.2
+      ],
+      [
+        10.05,
+        5.2
+      ],
+      [
+        7.4,
+        9.6
+      ],
+      [
+        11.55,
+        9.6
+      ]
+    ],
+    "sphereBottomY": 2.25,
+    "acCassettes": [
+      [
+        9.8,
+        1.2
+      ],
+      [
+        9.8,
+        9.2
+      ],
+      [
+        12.4,
+        5.2
+      ]
+    ],
+    "linearLeds": [
+      {
+        "from": [
+          4.45,
+          0.4
+        ],
+        "to": [
+          4.45,
+          13.6
+        ]
+      },
+      {
+        "from": [
+          0.7,
+          12.85
+        ],
+        "to": [
+          3,
+          12.85
+        ]
+      }
+    ]
+  },
+  "navigation": {
+    "eyeHeight": 1.6,
+    "playerRadius": 0.22,
+    "walkSpeed": 1.6,
+    "spawn": {
+      "x": 6.25,
+      "z": 18.3,
+      "yawDeg": 90
+    },
+    "overviewCamera": {
+      "position": [
+        6.6,
+        23,
+        29
+      ],
+      "target": [
+        6.6,
+        0,
+        9
+      ],
+      "fov": 45
+    },
+    "hotspots": [
+      {
+        "label": "HR & Finance",
+        "at": [
+          1.85,
+          1.75
+        ],
+        "view": {
+          "x": 4.1,
+          "z": 2.8,
+          "yawDeg": 90
+        }
+      },
+      {
+        "label": "Founders",
+        "at": [
+          1.85,
+          5.25
+        ],
+        "view": {
+          "x": 4.1,
+          "z": 6.3,
+          "yawDeg": 90
+        }
+      },
+      {
+        "label": "Tech",
+        "at": [
+          1.85,
+          8.75
+        ],
+        "view": {
+          "x": 4.1,
+          "z": 9.8,
+          "yawDeg": 90
+        }
+      },
+      {
+        "label": "Actors",
+        "at": [
+          1.85,
+          12.25
+        ],
+        "view": {
+          "x": 4.1,
+          "z": 13.3,
+          "yawDeg": 90
+        }
+      },
+      {
+        "label": "Eating area",
+        "at": [
+          6.825,
+          12.25
+        ],
+        "view": {
+          "x": 5,
+          "z": 11,
+          "yawDeg": -120
+        }
+      },
+      {
+        "label": "Washroom",
+        "at": [
+          10.825,
+          12.25
+        ]
+      },
+      {
+        "label": "Reception",
+        "at": [
+          3.425,
+          16.7
+        ],
+        "view": {
+          "x": 6.3,
+          "z": 18.3,
+          "yawDeg": 90
+        }
+      },
+      {
+        "label": "Small cabin",
+        "at": [
+          6.025,
+          14.875
+        ],
+        "view": {
+          "x": 5.75,
+          "z": 16.5,
+          "yawDeg": 20
+        }
+      },
+      {
+        "label": "Video Editors",
+        "at": [
+          9.5,
+          0.9
+        ],
+        "view": {
+          "x": 9.5,
+          "z": 2.6,
+          "yawDeg": 0
+        }
+      },
+      {
+        "label": "Central planter workstation",
+        "at": [
+          9.5,
+          5.2
+        ],
+        "view": {
+          "x": 5,
+          "z": 5.2,
+          "yawDeg": -90
+        }
+      },
+      {
+        "label": "AI Video Makers / Marketing Team",
+        "at": [
+          9.5,
+          9.66
+        ],
+        "view": {
+          "x": 9.5,
+          "z": 7.9,
+          "yawDeg": 180
+        }
+      },
+      {
+        "label": "Office entrance",
+        "at": [
+          4.45,
+          14
+        ],
+        "view": {
+          "x": 4.45,
+          "z": 15.2,
+          "yawDeg": 0
+        }
+      },
+      {
+        "label": "Main entrance",
+        "at": [
+          5.6,
+          18.85
+        ],
+        "view": {
+          "x": 6.25,
+          "z": 18.3,
+          "yawDeg": 90
+        }
+      }
+    ]
+  },
+  "appearance": {
+    "colors": {
+      "floorTile": "#cfcbc5",
+      "floorGrout": "#a9a49c",
+      "wall": "#ebe6de",
+      "wallLightGrey": "#dcd9d4",
+      "logoPanel": "#e2d8ca",
+      "skirting": "#bdb7ae",
+      "ceiling": "#f4f3f0",
+      "frame": "#161616",
+      "marbleBase": "#f3f1ec",
+      "marbleVein": "#9d9a97",
+      "woodLight": "#c99a62",
+      "woodDark": "#a8723f",
+      "red": "#b3142c",
+      "redGroove": "#760910",
+      "redCushion": "#c0141f",
+      "logoDark": "#2a2622",
+      "logoWhite": "#f7f5f2",
+      "potCharcoal": "#2c2c2c",
+      "leaf": "#2f6a2c",
+      "chairFabric": "#3b3b3d",
+      "tableTop": "#d8b98e",
+      "greenTable": "#1f5a45",
+      "whiteLaminate": "#f0efeb",
+      "carpet": "#55585a",
+      "deskScreen": "#e4e3cf",
+      "officeChair": "#c3c7cb",
+      "officeChairFrame": "#7f858b",
+      "monitor": "#1a1b1e",
+      "woodFloorLight": "#c7965f",
+      "woodFloorDark": "#a8743f",
+      "planterRim": "#f2f1ec",
+      "ceilingGreen": "#5f7e67",
+      "acUnit": "#f3f3f1",
+      "blinds": "#efe7da",
+      "washroomDoor": "#efeee9",
+      "fridge": "#dfe1e2",
+      "warmLight": "#ffc98a",
+      "neutralLight": "#fff6ea",
+      "coolDaylight": "#e6f0ff"
+    },
+    "floorTileSize": 0.8,
+    "woodFloorRepeat": 1.2,
+    "chevronRepeat": 1
+  },
+  "derived": {
+    "benchRects": [
+      {
+        "id": "ve-1",
+        "x0": 7.2,
+        "x1": 8.4,
+        "z0": 0,
+        "z1": 1.56
+      },
+      {
+        "id": "ve-2",
+        "x0": 10.65,
+        "x1": 11.85,
+        "z0": 0,
+        "z1": 1.56
+      },
+      {
+        "id": "ai-1",
+        "x0": 6.8,
+        "x1": 8,
+        "z0": 8.88,
+        "z1": 10.44
+      },
+      {
+        "id": "ai-2",
+        "x0": 10.95,
+        "x1": 12.15,
+        "z0": 8.88,
+        "z1": 10.44
+      }
+    ],
+    "cabinDesks": [],
+    "studio": [
+      {
+        "x0": 0.95,
+        "x1": 3.05,
+        "z0": 10.62,
+        "z1": 11.47
+      },
+      {
+        "x0": 0.18,
+        "x1": 1.02,
+        "z0": 12.93,
+        "z1": 13.77
+      },
+      {
+        "x0": 0.2,
+        "x1": 0.9,
+        "z0": 10.95,
+        "z1": 11.65
+      }
+    ],
+    "teamDesks": [
+      {
+        "cabin": "hr",
+        "rect": {
+          "x0": 0.36,
+          "x1": 3.62,
+          "z0": 0.017,
+          "z1": 0.617
+        },
+        "wall": "north",
+        "seats": 3,
+        "monitors": false
+      },
+      {
+        "cabin": "hr",
+        "rect": {
+          "x0": 0.36,
+          "x1": 3.1,
+          "z0": 2.83,
+          "z1": 3.43
+        },
+        "wall": "south",
+        "seats": 3,
+        "monitors": false
+      },
+      {
+        "cabin": "founders",
+        "rect": {
+          "x0": 0.75,
+          "x1": 3,
+          "z0": 4.65,
+          "z1": 5.25
+        },
+        "wall": "south",
+        "seats": 2,
+        "monitors": false
+      },
+      {
+        "cabin": "founders",
+        "rect": {
+          "x0": 0.75,
+          "x1": 3,
+          "z0": 5.25,
+          "z1": 5.85
+        },
+        "wall": "north",
+        "seats": 2,
+        "monitors": false
+      },
+      {
+        "cabin": "tech",
+        "rect": {
+          "x0": 0.06,
+          "x1": 3.62,
+          "z0": 7.07,
+          "z1": 7.67
+        },
+        "wall": "north",
+        "seats": 3,
+        "monitors": true
+      },
+      {
+        "cabin": "tech",
+        "rect": {
+          "x0": 0.36,
+          "x1": 3.62,
+          "z0": 9.83,
+          "z1": 10.43
+        },
+        "wall": "south",
+        "seats": 3,
+        "monitors": false
+      }
+    ],
+    "planterTables": {
+      "x0": 7.825,
+      "x1": 11.225,
+      "z0": 4,
+      "z1": 6.4
+    },
+    "chairs": [
+      {
+        "x": 6.82,
+        "z": 0.39,
+        "facingDeg": -90
+      },
+      {
+        "x": 8.78,
+        "z": 0.39,
+        "facingDeg": 90
+      },
+      {
+        "x": 6.82,
+        "z": 1.17,
+        "facingDeg": -90
+      },
+      {
+        "x": 8.78,
+        "z": 1.17,
+        "facingDeg": 90
+      },
+      {
+        "x": 10.27,
+        "z": 0.39,
+        "facingDeg": -90
+      },
+      {
+        "x": 12.23,
+        "z": 0.39,
+        "facingDeg": 90
+      },
+      {
+        "x": 10.27,
+        "z": 1.17,
+        "facingDeg": -90
+      },
+      {
+        "x": 12.23,
+        "z": 1.17,
+        "facingDeg": 90
+      },
+      {
+        "x": 6.42,
+        "z": 9.27,
+        "facingDeg": -90
+      },
+      {
+        "x": 8.38,
+        "z": 9.27,
+        "facingDeg": 90
+      },
+      {
+        "x": 6.42,
+        "z": 10.05,
+        "facingDeg": -90
+      },
+      {
+        "x": 8.38,
+        "z": 10.05,
+        "facingDeg": 90
+      },
+      {
+        "x": 10.57,
+        "z": 9.27,
+        "facingDeg": -90
+      },
+      {
+        "x": 12.53,
+        "z": 9.27,
+        "facingDeg": 90
+      },
+      {
+        "x": 10.57,
+        "z": 10.05,
+        "facingDeg": -90
+      },
+      {
+        "x": 12.53,
+        "z": 10.05,
+        "facingDeg": 90
+      },
+      {
+        "x": 7.445,
+        "z": 4.6,
+        "facingDeg": -90
+      },
+      {
+        "x": 7.445,
+        "z": 5.8,
+        "facingDeg": -90
+      },
+      {
+        "x": 11.605,
+        "z": 4.6,
+        "facingDeg": 90
+      },
+      {
+        "x": 11.605,
+        "z": 5.8,
+        "facingDeg": 90
+      },
+      {
+        "x": 8.25,
+        "z": 3.62,
+        "facingDeg": 180
+      },
+      {
+        "x": 9.1,
+        "z": 3.62,
+        "facingDeg": 180
+      },
+      {
+        "x": 9.95,
+        "z": 3.62,
+        "facingDeg": 180
+      },
+      {
+        "x": 10.8,
+        "z": 3.62,
+        "facingDeg": 180
+      },
+      {
+        "x": 8.25,
+        "z": 6.78,
+        "facingDeg": 0
+      },
+      {
+        "x": 9.1,
+        "z": 6.78,
+        "facingDeg": 0
+      },
+      {
+        "x": 9.95,
+        "z": 6.78,
+        "facingDeg": 0
+      },
+      {
+        "x": 10.8,
+        "z": 6.78,
+        "facingDeg": 0
+      },
+      {
+        "x": 0.9033,
+        "z": 0.997,
+        "facingDeg": 0
+      },
+      {
+        "x": 1.99,
+        "z": 0.997,
+        "facingDeg": 0
+      },
+      {
+        "x": 3.0767,
+        "z": 0.997,
+        "facingDeg": 0
+      },
+      {
+        "x": 0.8167,
+        "z": 2.45,
+        "facingDeg": 180
+      },
+      {
+        "x": 1.73,
+        "z": 2.45,
+        "facingDeg": 180
+      },
+      {
+        "x": 2.6433,
+        "z": 2.45,
+        "facingDeg": 180
+      },
+      {
+        "x": 1.3125,
+        "z": 4.27,
+        "facingDeg": 180
+      },
+      {
+        "x": 2.4375,
+        "z": 4.27,
+        "facingDeg": 180
+      },
+      {
+        "x": 1.3125,
+        "z": 6.23,
+        "facingDeg": 0
+      },
+      {
+        "x": 2.4375,
+        "z": 6.23,
+        "facingDeg": 0
+      },
+      {
+        "x": 0.6533,
+        "z": 8.05,
+        "facingDeg": 0
+      },
+      {
+        "x": 1.84,
+        "z": 8.05,
+        "facingDeg": 0
+      },
+      {
+        "x": 3.0267,
+        "z": 8.05,
+        "facingDeg": 0
+      },
+      {
+        "x": 0.9033,
+        "z": 9.45,
+        "facingDeg": 180
+      },
+      {
+        "x": 1.99,
+        "z": 9.45,
+        "facingDeg": 180
+      },
+      {
+        "x": 3.0767,
+        "z": 9.45,
+        "facingDeg": 180
+      },
+      {
+        "x": 4.65,
+        "z": 1.13,
+        "facingDeg": 0
+      },
+      {
+        "x": 5.45,
+        "z": 1.13,
+        "facingDeg": 0
+      }
+    ],
+    "monitors": [
+      {
+        "x": 7.64,
+        "z": 0.39,
+        "facingDeg": 90
+      },
+      {
+        "x": 7.96,
+        "z": 0.39,
+        "facingDeg": -90
+      },
+      {
+        "x": 7.64,
+        "z": 1.17,
+        "facingDeg": 90
+      },
+      {
+        "x": 7.96,
+        "z": 1.17,
+        "facingDeg": -90
+      },
+      {
+        "x": 11.09,
+        "z": 0.39,
+        "facingDeg": 90
+      },
+      {
+        "x": 11.41,
+        "z": 0.39,
+        "facingDeg": -90
+      },
+      {
+        "x": 11.09,
+        "z": 1.17,
+        "facingDeg": 90
+      },
+      {
+        "x": 11.41,
+        "z": 1.17,
+        "facingDeg": -90
+      },
+      {
+        "x": 7.24,
+        "z": 9.27,
+        "facingDeg": 90
+      },
+      {
+        "x": 7.56,
+        "z": 9.27,
+        "facingDeg": -90
+      },
+      {
+        "x": 7.24,
+        "z": 10.05,
+        "facingDeg": 90
+      },
+      {
+        "x": 7.56,
+        "z": 10.05,
+        "facingDeg": -90
+      },
+      {
+        "x": 11.39,
+        "z": 9.27,
+        "facingDeg": 90
+      },
+      {
+        "x": 11.71,
+        "z": 9.27,
+        "facingDeg": -90
+      },
+      {
+        "x": 11.39,
+        "z": 10.05,
+        "facingDeg": 90
+      },
+      {
+        "x": 11.71,
+        "z": 10.05,
+        "facingDeg": -90
+      },
+      {
+        "x": 8.025,
+        "z": 4.6,
+        "facingDeg": 90
+      },
+      {
+        "x": 8.025,
+        "z": 5.8,
+        "facingDeg": 90
+      },
+      {
+        "x": 11.025,
+        "z": 4.6,
+        "facingDeg": -90
+      },
+      {
+        "x": 11.025,
+        "z": 5.8,
+        "facingDeg": -90
+      },
+      {
+        "x": 8.25,
+        "z": 4.18,
+        "facingDeg": 0
+      },
+      {
+        "x": 9.1,
+        "z": 4.18,
+        "facingDeg": 0
+      },
+      {
+        "x": 9.95,
+        "z": 4.18,
+        "facingDeg": 0
+      },
+      {
+        "x": 10.8,
+        "z": 4.18,
+        "facingDeg": 0
+      },
+      {
+        "x": 8.25,
+        "z": 6.15,
+        "facingDeg": 180
+      },
+      {
+        "x": 9.1,
+        "z": 6.15,
+        "facingDeg": 180
+      },
+      {
+        "x": 9.95,
+        "z": 6.15,
+        "facingDeg": 180
+      },
+      {
+        "x": 10.8,
+        "z": 6.15,
+        "facingDeg": 180
+      },
+      {
+        "x": 0.6533,
+        "z": 7.27,
+        "facingDeg": 180
+      },
+      {
+        "x": 1.84,
+        "z": 7.27,
+        "facingDeg": 180
+      },
+      {
+        "x": 3.0267,
+        "z": 7.27,
+        "facingDeg": 180
+      }
+    ],
+    "pottedPlants": [
+      {
+        "x": 1.9,
+        "z": 16.05,
+        "kind": "floor"
+      },
+      {
+        "x": 1.9,
+        "z": 19.12,
+        "kind": "floor"
+      },
+      {
+        "x": 9.82,
+        "z": 0.35,
+        "kind": "floor"
+      },
+      {
+        "x": 9.47,
+        "z": 10.15,
+        "kind": "floor"
+      }
+    ],
+    "eating": {
+      "counter": {
+        "x0": 5.95,
+        "x1": 6.75,
+        "z0": 11,
+        "z1": 12.9
+      },
+      "kitchenette": {
+        "x0": 7.79,
+        "x1": 8.39,
+        "z0": 10.62,
+        "z1": 12.85
+      },
+      "stools": [
+        {
+          "x": 5.65,
+          "z": 11.3167
+        },
+        {
+          "x": 5.65,
+          "z": 11.95
+        },
+        {
+          "x": 5.65,
+          "z": 12.5833
+        }
+      ]
+    },
+    "receptionDesk": {
+      "x0": 0.825,
+      "x1": 1.575,
+      "z0": 16.3,
+      "z1": 19.1
+    },
+    "redWall": {
+      "x0": 0.12,
+      "x1": 3.55,
+      "z0": 14,
+      "z1": 14.45
+    },
+    "cupboards": [
+      {
+        "x0": 12.75,
+        "x1": 13.2,
+        "z0": 0,
+        "z1": 5.05
+      }
+    ],
+    "colliders": [
+      {
+        "x0": -0.25,
+        "x1": 13.45,
+        "z0": -0.25,
+        "z1": 0
+      },
+      {
+        "x0": -0.25,
+        "x1": 0,
+        "z0": 0,
+        "z1": 19.4
+      },
+      {
+        "x0": 13.2,
+        "x1": 13.45,
+        "z0": 0,
+        "z1": 14
+      },
+      {
+        "x0": -0.25,
+        "x1": 7.1,
+        "z0": 19.4,
+        "z1": 19.65
+      },
+      {
+        "x0": 6.85,
+        "x1": 7.1,
+        "z0": 14,
+        "z1": 19.4
+      },
+      {
+        "x0": 6.85,
+        "x1": 13.2,
+        "z0": 14,
+        "z1": 14.25
+      },
+      {
+        "x0": 0,
+        "x1": 3.7,
+        "z0": 13.94,
+        "z1": 14.06
+      },
+      {
+        "x0": 5.2,
+        "x1": 6.85,
+        "z0": 13.94,
+        "z1": 14.06
+      },
+      {
+        "x0": 8.39,
+        "x1": 8.51,
+        "z0": 10.5,
+        "z1": 14
+      },
+      {
+        "x0": 6.85,
+        "x1": 13.2,
+        "z0": 10.44,
+        "z1": 10.56
+      },
+      {
+        "x0": 3.66,
+        "x1": 3.74,
+        "z0": 0,
+        "z1": 1.3
+      },
+      {
+        "x0": 3.66,
+        "x1": 3.74,
+        "z0": 2.15,
+        "z1": 3.5
+      },
+      {
+        "x0": 3.66,
+        "x1": 3.74,
+        "z0": 3.5,
+        "z1": 4.8
+      },
+      {
+        "x0": 3.66,
+        "x1": 3.74,
+        "z0": 5.65,
+        "z1": 7
+      },
+      {
+        "x0": 3.66,
+        "x1": 3.74,
+        "z0": 7,
+        "z1": 8.3
+      },
+      {
+        "x0": 3.66,
+        "x1": 3.74,
+        "z0": 9.15,
+        "z1": 10.5
+      },
+      {
+        "x0": 3.66,
+        "x1": 3.74,
+        "z0": 10.5,
+        "z1": 12.9
+      },
+      {
+        "x0": 3.66,
+        "x1": 3.74,
+        "z0": 13.75,
+        "z1": 14
+      },
+      {
+        "x0": 0,
+        "x1": 3.7,
+        "z0": 3.46,
+        "z1": 3.54
+      },
+      {
+        "x0": 0,
+        "x1": 3.7,
+        "z0": 6.96,
+        "z1": 7.04
+      },
+      {
+        "x0": 0,
+        "x1": 3.7,
+        "z0": 10.46,
+        "z1": 10.54
+      },
+      {
+        "x0": 5.16,
+        "x1": 5.24,
+        "z0": 14,
+        "z1": 15.75
+      },
+      {
+        "x0": 5.2,
+        "x1": 5.4,
+        "z0": 15.71,
+        "z1": 15.79
+      },
+      {
+        "x0": 6.1,
+        "x1": 6.85,
+        "z0": 15.71,
+        "z1": 15.79
+      },
+      {
+        "x0": 0.825,
+        "x1": 1.575,
+        "z0": 16.3,
+        "z1": 19.1
+      },
+      {
+        "x0": 0.12,
+        "x1": 3.55,
+        "z0": 14,
+        "z1": 14.45
+      },
+      {
+        "x0": 7.825,
+        "x1": 11.225,
+        "z0": 4,
+        "z1": 6.4
+      },
+      {
+        "x0": 4.25,
+        "x1": 5.85,
+        "z0": 0.05,
+        "z1": 0.75
+      },
+      {
+        "x0": 5.25,
+        "x1": 6.85,
+        "z0": 10.44,
+        "z1": 10.8
+      },
+      {
+        "x0": 12.8,
+        "x1": 13.2,
+        "z0": 5.05,
+        "z1": 5.55
+      },
+      {
+        "x0": 12.75,
+        "x1": 13.2,
+        "z0": 0,
+        "z1": 5.05
+      },
+      {
+        "x0": 7.2,
+        "x1": 8.4,
+        "z0": 0,
+        "z1": 1.56
+      },
+      {
+        "x0": 10.65,
+        "x1": 11.85,
+        "z0": 0,
+        "z1": 1.56
+      },
+      {
+        "x0": 6.8,
+        "x1": 8,
+        "z0": 8.88,
+        "z1": 10.44
+      },
+      {
+        "x0": 10.95,
+        "x1": 12.15,
+        "z0": 8.88,
+        "z1": 10.44
+      },
+      {
+        "x0": 0.36,
+        "x1": 3.62,
+        "z0": 0.017,
+        "z1": 0.617
+      },
+      {
+        "x0": 0.36,
+        "x1": 3.1,
+        "z0": 2.83,
+        "z1": 3.43
+      },
+      {
+        "x0": 0.75,
+        "x1": 3,
+        "z0": 4.65,
+        "z1": 5.25
+      },
+      {
+        "x0": 0.75,
+        "x1": 3,
+        "z0": 5.25,
+        "z1": 5.85
+      },
+      {
+        "x0": 0.06,
+        "x1": 3.62,
+        "z0": 7.07,
+        "z1": 7.67
+      },
+      {
+        "x0": 0.36,
+        "x1": 3.62,
+        "z0": 9.83,
+        "z1": 10.43
+      },
+      {
+        "x0": 0,
+        "x1": 0.32,
+        "z0": 0,
+        "z1": 0.34
+      },
+      {
+        "x0": 0,
+        "x1": 0.22,
+        "z0": 3.12,
+        "z1": 3.5
+      },
+      {
+        "x0": 0.05,
+        "x1": 0.85,
+        "z0": 1.36,
+        "z1": 2.16
+      },
+      {
+        "x0": 3.15,
+        "x1": 3.6,
+        "z0": 2.99,
+        "z1": 3.44
+      },
+      {
+        "x0": 0,
+        "x1": 0.3,
+        "z0": 5.1,
+        "z1": 5.45
+      },
+      {
+        "x0": 0,
+        "x1": 0.32,
+        "z0": 10.12,
+        "z1": 10.5
+      },
+      {
+        "x0": 0.95,
+        "x1": 3.05,
+        "z0": 10.62,
+        "z1": 11.47
+      },
+      {
+        "x0": 0.18,
+        "x1": 1.02,
+        "z0": 12.93,
+        "z1": 13.77
+      },
+      {
+        "x0": 0.2,
+        "x1": 0.9,
+        "z0": 10.95,
+        "z1": 11.65
+      },
+      {
+        "x0": 6.63,
+        "x1": 7.01,
+        "z0": 0.2,
+        "z1": 0.58
+      },
+      {
+        "x0": 8.59,
+        "x1": 8.97,
+        "z0": 0.2,
+        "z1": 0.58
+      },
+      {
+        "x0": 6.63,
+        "x1": 7.01,
+        "z0": 0.98,
+        "z1": 1.36
+      },
+      {
+        "x0": 8.59,
+        "x1": 8.97,
+        "z0": 0.98,
+        "z1": 1.36
+      },
+      {
+        "x0": 10.08,
+        "x1": 10.46,
+        "z0": 0.2,
+        "z1": 0.58
+      },
+      {
+        "x0": 12.04,
+        "x1": 12.42,
+        "z0": 0.2,
+        "z1": 0.58
+      },
+      {
+        "x0": 10.08,
+        "x1": 10.46,
+        "z0": 0.98,
+        "z1": 1.36
+      },
+      {
+        "x0": 12.04,
+        "x1": 12.42,
+        "z0": 0.98,
+        "z1": 1.36
+      },
+      {
+        "x0": 6.23,
+        "x1": 6.61,
+        "z0": 9.08,
+        "z1": 9.46
+      },
+      {
+        "x0": 8.19,
+        "x1": 8.57,
+        "z0": 9.08,
+        "z1": 9.46
+      },
+      {
+        "x0": 6.23,
+        "x1": 6.61,
+        "z0": 9.86,
+        "z1": 10.24
+      },
+      {
+        "x0": 8.19,
+        "x1": 8.57,
+        "z0": 9.86,
+        "z1": 10.24
+      },
+      {
+        "x0": 10.38,
+        "x1": 10.76,
+        "z0": 9.08,
+        "z1": 9.46
+      },
+      {
+        "x0": 12.34,
+        "x1": 12.72,
+        "z0": 9.08,
+        "z1": 9.46
+      },
+      {
+        "x0": 10.38,
+        "x1": 10.76,
+        "z0": 9.86,
+        "z1": 10.24
+      },
+      {
+        "x0": 12.34,
+        "x1": 12.72,
+        "z0": 9.86,
+        "z1": 10.24
+      },
+      {
+        "x0": 7.255,
+        "x1": 7.635,
+        "z0": 4.41,
+        "z1": 4.79
+      },
+      {
+        "x0": 7.255,
+        "x1": 7.635,
+        "z0": 5.61,
+        "z1": 5.99
+      },
+      {
+        "x0": 11.415,
+        "x1": 11.795,
+        "z0": 4.41,
+        "z1": 4.79
+      },
+      {
+        "x0": 11.415,
+        "x1": 11.795,
+        "z0": 5.61,
+        "z1": 5.99
+      },
+      {
+        "x0": 8.06,
+        "x1": 8.44,
+        "z0": 3.43,
+        "z1": 3.81
+      },
+      {
+        "x0": 8.91,
+        "x1": 9.29,
+        "z0": 3.43,
+        "z1": 3.81
+      },
+      {
+        "x0": 9.76,
+        "x1": 10.14,
+        "z0": 3.43,
+        "z1": 3.81
+      },
+      {
+        "x0": 10.61,
+        "x1": 10.99,
+        "z0": 3.43,
+        "z1": 3.81
+      },
+      {
+        "x0": 8.06,
+        "x1": 8.44,
+        "z0": 6.59,
+        "z1": 6.97
+      },
+      {
+        "x0": 8.91,
+        "x1": 9.29,
+        "z0": 6.59,
+        "z1": 6.97
+      },
+      {
+        "x0": 9.76,
+        "x1": 10.14,
+        "z0": 6.59,
+        "z1": 6.97
+      },
+      {
+        "x0": 10.61,
+        "x1": 10.99,
+        "z0": 6.59,
+        "z1": 6.97
+      },
+      {
+        "x0": 0.7133,
+        "x1": 1.0933,
+        "z0": 0.807,
+        "z1": 1.187
+      },
+      {
+        "x0": 1.8,
+        "x1": 2.18,
+        "z0": 0.807,
+        "z1": 1.187
+      },
+      {
+        "x0": 2.8867,
+        "x1": 3.2667,
+        "z0": 0.807,
+        "z1": 1.187
+      },
+      {
+        "x0": 0.6267,
+        "x1": 1.0067,
+        "z0": 2.26,
+        "z1": 2.64
+      },
+      {
+        "x0": 1.54,
+        "x1": 1.92,
+        "z0": 2.26,
+        "z1": 2.64
+      },
+      {
+        "x0": 2.4533,
+        "x1": 2.8333,
+        "z0": 2.26,
+        "z1": 2.64
+      },
+      {
+        "x0": 1.1225,
+        "x1": 1.5025,
+        "z0": 4.08,
+        "z1": 4.46
+      },
+      {
+        "x0": 2.2475,
+        "x1": 2.6275,
+        "z0": 4.08,
+        "z1": 4.46
+      },
+      {
+        "x0": 1.1225,
+        "x1": 1.5025,
+        "z0": 6.04,
+        "z1": 6.42
+      },
+      {
+        "x0": 2.2475,
+        "x1": 2.6275,
+        "z0": 6.04,
+        "z1": 6.42
+      },
+      {
+        "x0": 0.4633,
+        "x1": 0.8433,
+        "z0": 7.86,
+        "z1": 8.24
+      },
+      {
+        "x0": 1.65,
+        "x1": 2.03,
+        "z0": 7.86,
+        "z1": 8.24
+      },
+      {
+        "x0": 2.8367,
+        "x1": 3.2167,
+        "z0": 7.86,
+        "z1": 8.24
+      },
+      {
+        "x0": 0.7133,
+        "x1": 1.0933,
+        "z0": 9.26,
+        "z1": 9.64
+      },
+      {
+        "x0": 1.8,
+        "x1": 2.18,
+        "z0": 9.26,
+        "z1": 9.64
+      },
+      {
+        "x0": 2.8867,
+        "x1": 3.2667,
+        "z0": 9.26,
+        "z1": 9.64
+      },
+      {
+        "x0": 4.46,
+        "x1": 4.84,
+        "z0": 0.94,
+        "z1": 1.32
+      },
+      {
+        "x0": 5.26,
+        "x1": 5.64,
+        "z0": 0.94,
+        "z1": 1.32
+      },
+      {
+        "x0": 1.7,
+        "x1": 2.1,
+        "z0": 15.85,
+        "z1": 16.25
+      },
+      {
+        "x0": 1.7,
+        "x1": 2.1,
+        "z0": 18.92,
+        "z1": 19.32
+      },
+      {
+        "x0": 9.62,
+        "x1": 10.02,
+        "z0": 0.15,
+        "z1": 0.55
+      },
+      {
+        "x0": 9.27,
+        "x1": 9.67,
+        "z0": 9.95,
+        "z1": 10.35
+      },
+      {
+        "x0": 5.95,
+        "x1": 6.75,
+        "z0": 11,
+        "z1": 12.9
+      },
+      {
+        "x0": 7.79,
+        "x1": 8.39,
+        "z0": 10.62,
+        "z1": 12.85
+      },
+      {
+        "x0": 5.48,
+        "x1": 5.82,
+        "z0": 11.1467,
+        "z1": 11.4867
+      },
+      {
+        "x0": 5.48,
+        "x1": 5.82,
+        "z0": 11.78,
+        "z1": 12.12
+      },
+      {
+        "x0": 5.48,
+        "x1": 5.82,
+        "z0": 12.4133,
+        "z1": 12.7533
+      },
+      {
+        "x0": 6.075,
+        "x1": 6.625,
+        "z0": 14.325,
+        "z1": 14.875
+      },
+      {
+        "x0": 5.55,
+        "x1": 6.05,
+        "z0": 14.6,
+        "z1": 15.1
+      }
+    ]
+  }
+}
