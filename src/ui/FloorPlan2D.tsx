@@ -2,7 +2,6 @@ import { useMemo, type SVGProps } from 'react'
 import {
   AREAS,
   BENCHES,
-  CABINS,
   EXCLUDED_STAIRS,
   GLASS,
   GRID,
@@ -26,6 +25,8 @@ import {
   SMALL_CABIN,
   benchRect,
   cabinDesk,
+  DESK_CABINS,
+  TEAM_DESK_RECTS,
 } from '../scene/placements'
 import { segmentRect, solidIntervals, wallZ } from '../nav/colliders'
 import { hud } from '../nav/hud'
@@ -127,7 +128,7 @@ export function FloorPlan2D({
         <R
           key={a.id}
           rect={a.rect}
-          fill={a.id === 'washroom' ? '#d5dce2' : a.floor === 'wood' ? '#dcb27f' : '#ebe8e2'}
+          fill={a.id === 'washroom' ? '#d5dce2' : a.floor === 'wood' ? '#dcb27f' : a.floor === 'carpet' ? '#8d9190' : '#ebe8e2'}
           onClick={a.view && onSelect ? () => onSelect({ label: a.name, at: [0, 0], view: a.view }) : undefined}
           style={{ cursor: a.view && onSelect ? 'pointer' : undefined }}
         />
@@ -143,8 +144,11 @@ export function FloorPlan2D({
         {BENCHES.map((b) => (
           <R key={b.id} rect={benchRect(b)} />
         ))}
-        {CABINS.map((c) => (
+        {DESK_CABINS.map((c) => (
           <R key={c.id} rect={cabinDesk(c)} />
+        ))}
+        {TEAM_DESK_RECTS.map((r, i) => (
+          <R key={`team-${i}`} rect={r} />
         ))}
         <R rect={PLANTER_TABLES} />
       </g>
@@ -152,8 +156,8 @@ export function FloorPlan2D({
       <R rect={{ x0: pl.x0 + pl.rimWidth, x1: pl.x1 - pl.rimWidth, z0: pl.z0 + pl.rimWidth, z1: pl.z1 - pl.rimWidth }} fill="#4f8a3d" />
       <R rect={RECEPTION_DESK_RECT} fill="#a5774a" />
       <R rect={RED_WALL_RECT} fill="#c0141f" />
-      <R rect={{ ...EATING.counter, x0: EATING.counter.x0 - 0.22 }} fill="#b9895a" />
-      <R rect={EATING.fridge} fill="#b8bcc0" />
+      <R rect={EATING.counter} fill="#f2f0ea" stroke="#bbb" strokeWidth={0.02} />
+      <R rect={EATING.kitchenette} fill="#2d3a4f" />
       <g fill="#cfd3d6" stroke="#9aa0a5" strokeWidth={0.02}>
         {OFFICE_CHAIRS.map((c, i) => (
           <circle key={i} cx={c.x} cy={c.z} r={0.2} />

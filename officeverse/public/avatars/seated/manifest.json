@@ -1,0 +1,28 @@
+{
+  "seatTop": 0.405,
+  "male": [
+    "/avatars/seated/male-01.glb",
+    "/avatars/seated/male-02.glb",
+    "/avatars/seated/male-03.glb",
+    "/avatars/seated/male-04.glb",
+    "/avatars/seated/male-05.glb",
+    "/avatars/seated/male-06.glb",
+    "/avatars/seated/male-07.glb",
+    "/avatars/seated/male-08.glb",
+    "/avatars/seated/male-09.glb",
+    "/avatars/seated/male-10.glb",
+    "/avatars/seated/male-11.glb",
+    "/avatars/seated/male-12.glb",
+    "/avatars/seated/male-13.glb",
+    "/avatars/seated/male-14.glb",
+    "/avatars/seated/male-15.glb"
+  ],
+  "female": [
+    "/avatars/seated/female-01.glb",
+    "/avatars/seated/female-02.glb",
+    "/avatars/seated/female-03.glb",
+    "/avatars/seated/female-04.glb",
+    "/avatars/seated/female-05.glb",
+    "/avatars/seated/female-06.glb"
+  ]
+}

@@ -3,3 +3,12 @@ dist
 *.log
 .DS_Store
 .vite
+__pycache__
+*.blend1
+
+# third-party avatar sources (Microsoft Rocketbox, MIT): re-download, never commit
+avatars/rocketbox/
+
+# raw avatar source models (client-supplied and Sketchfab downloads, licences unchecked, ~100 MB):
+# kept locally only; the web app uses the processed copies in officeverse/public/avatars/
+avatars/*.glb

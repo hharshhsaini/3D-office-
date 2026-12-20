@@ -231,6 +231,7 @@ export function GlassPartition({
   frosted = false,
   band,
   film,
+  doorFilm = film,
   maxPanel = 1.2,
 }: {
   from: number
@@ -241,6 +242,8 @@ export function GlassPartition({
   frosted?: boolean
   band?: { bottom: number; height: number }
   film?: Film
+  /** film on the door leaf (defaults to the partition's film) */
+  doorFilm?: Film
   maxPanel?: number
 }) {
   const m = getMaterials()
@@ -312,7 +315,7 @@ export function GlassPartition({
             z={z}
             frosted={frosted}
             band={band}
-            film={film}
+            film={doorFilm}
           />
         </>
       )}
@@ -323,12 +326,14 @@ export function GlassPartition({
 /** A glass partition from the office config, placed on its plan segment. */
 export function GlassWall({ spec }: { spec: GlassSpec }) {
   const { length } = segmentFrame(spec.from, spec.to)
+  const film: Film = { bottom: CABIN_FILM.bottom, top: spec.filmTop ?? CABIN_FILM.top }
   return (
     <OnSegment from={spec.from} to={spec.to}>
       <GlassPartition
         from={0}
         to={length}
-        film={spec.botanical ? CABIN_FILM : undefined}
+        film={spec.botanical ? film : undefined}
+        doorFilm={spec.botanical || spec.door?.botanical ? film : undefined}
         door={spec.door && { ...spec.door, openDeg: 0, handle: 'lever' }}
       />
     </OnSegment>

@@ -1,5 +1,4 @@
 import {
-  CABINS,
   GLASS,
   PLAYER_RADIUS,
   WALLS,
@@ -8,7 +7,10 @@ import {
   type XZ,
 } from '../config/office'
 import {
+  CUPBOARD_RECTS,
+  DECOR_SHELF_RECT,
   EATING,
+  NORTH_TABLE_RECT,
   OFFICE_CHAIRS,
   PLANTER_TABLES,
   POTTED_PLANTS,
@@ -17,8 +19,12 @@ import {
   SMALL_CABIN,
   benchRect,
   cabinDesk,
+  DESK_CABINS,
+  TEAM_DESK_RECTS,
+  TEAM_FIXTURE_RECTS,
+  STUDIO_RECTS,
 } from '../scene/placements'
-import { BENCHES } from '../config/office'
+import { BENCHES, EAST_PILLAR } from '../config/office'
 
 /**
  * Collision map: axis-aligned rectangles on the floor plan that the visitor
@@ -85,12 +91,14 @@ function build(): Rect[] {
     for (const [a, b] of solidIntervals(len, gaps)) rects.push(segmentRect(g.from, g.to, a, b, -0.04, 0.04))
   }
   // furniture
-  rects.push(RECEPTION_DESK_RECT, RED_WALL_RECT, PLANTER_TABLES)
+  rects.push(RECEPTION_DESK_RECT, RED_WALL_RECT, PLANTER_TABLES, NORTH_TABLE_RECT, DECOR_SHELF_RECT, EAST_PILLAR, ...CUPBOARD_RECTS)
   for (const b of BENCHES) rects.push(benchRect(b))
-  for (const c of CABINS) rects.push(cabinDesk(c))
+  for (const c of DESK_CABINS) rects.push(cabinDesk(c))
+  rects.push(...TEAM_DESK_RECTS, ...TEAM_FIXTURE_RECTS)
+  rects.push(...STUDIO_RECTS)
   for (const ch of OFFICE_CHAIRS) rects.push(box(ch.x, ch.z, 0.19))
   for (const p of POTTED_PLANTS) rects.push(box(p.x, p.z, 0.2))
-  rects.push({ ...EATING.counter, x0: EATING.counter.x0 - 0.22 }, EATING.fridge)
+  rects.push(EATING.counter, EATING.kitchenette)
   for (const s of EATING.stools) rects.push(box(s.x, s.z, 0.17))
   rects.push(box(SMALL_CABIN.table.x, SMALL_CABIN.table.z, SMALL_CABIN.table.diameter / 2))
   rects.push(box(SMALL_CABIN.chair.x, SMALL_CABIN.chair.z, 0.25))

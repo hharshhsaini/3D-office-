@@ -1,7 +1,7 @@
 import { OfficeShell } from './OfficeShell'
 import { Ceiling } from './Ceiling'
 import { ReceptionArea } from './ReceptionArea'
-import { Benches, CabinDesks, EatingArea, Monitors, OfficeChairs, PlanterWorkstation } from './OfficeFurniture'
+import { ActorsStudio, Benches, CabinDesks, DecorShelf, EastCupboards, EatingArea, Monitors, NorthWallTable, OfficeChairs, PlanterWorkstation, TeamDesks } from './OfficeFurniture'
 import { GlobalLighting } from './Lights'
 import { Plant } from './Plant'
 import { POTTED_PLANTS } from './placements'
@@ -15,9 +15,14 @@ export function Office() {
       <Ceiling />
       <ReceptionArea />
       <CabinDesks />
+      <TeamDesks />
+      <ActorsStudio />
       <Benches />
       <PlanterWorkstation />
       <EatingArea />
+      <DecorShelf />
+      <NorthWallTable />
+      <EastCupboards />
       <OfficeChairs />
       <Monitors />
       {POTTED_PLANTS.map((p, i) => (

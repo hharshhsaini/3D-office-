@@ -30,7 +30,7 @@ export function applyUrlPose() {
   if ([x, z, yawDeg].every(Number.isFinite)) setPlayerPose({ x, z, yawDeg })
 }
 
-const priority = ['small-cabin', 'eating', 'washroom', 'hr', 'founders', 'tech', 'actors', 'corridor', 'reception', 'workspace', 'workspace-south']
+const priority = ['small-cabin', 'eating', 'washroom', 'hr', 'founders', 'tech', 'actors', 'corridor', 'reception', 'workspace']
 
 /** Name of the area the visitor is standing in. */
 export function areaNameAt(x: number, z: number) {
