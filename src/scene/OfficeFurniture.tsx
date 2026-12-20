@@ -2,10 +2,10 @@ import { useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { BENCH, BENCHES, CABINS, CABIN_FURNITURE, EATING_AREA, PLANTER_WORKSTATION as P } from '../config/office'
+import { ACTORS_STUDIO, BENCH, BENCHES, CABIN_FURNITURE, CEILING_HEIGHT, CUPBOARDS, DECOR_SHELF, EAST_PILLAR, EATING_AREA, NORTH_TABLE, PLANTER_WORKSTATION as P, TEAM_ROOM_STYLE, TEAM_ROOMS, WHITEBOARD } from '../config/office'
 import { getMaterials } from './materials'
 import { BoxFromTo, facingToRotationY } from './primitives'
-import { EATING, MONITORS, OFFICE_CHAIRS, PLANTER_TABLES, benchRect, cabinDesk, type Placement } from './placements'
+import { CUPBOARD_RECTS, DESK_CABINS, EATING, MONITORS, OFFICE_CHAIRS, PLANTER_TABLES, TEAM_DESK_RECTS, benchRect, cabinDesk, type Placement } from './placements'
 import { getLeafGeometry } from './Plant'
 
 // ---------------------------------------------------------------------------
@@ -292,7 +292,7 @@ export function CabinDesks() {
   const h = CABIN_FURNITURE.desk.height
   return (
     <>
-      {CABINS.map((c) => {
+      {DESK_CABINS.map((c) => {
         const r = cabinDesk(c)
         return (
           <group key={c.id}>
@@ -309,23 +309,126 @@ export function CabinDesks() {
   )
 }
 
+/** Team rooms (Tech, HR): white desk rows on slanted white legs along the side walls, corner columns (videos). */
+export function TeamDesks() {
+  const m = getMaterials()
+  const h = TEAM_ROOM_STYLE.desk.height
+  const columns = Object.values(TEAM_ROOMS).flatMap((r) => r.columns)
+  return (
+    <>
+      {columns.map((c, i) => (
+        <BoxFromTo key={`col-${i}`} min={[c.x0, 0, c.z0]} max={[c.x1, CEILING_HEIGHT, c.z1]} material={m.wall} />
+      ))}
+      {TEAM_DESK_RECTS.map((r, i) => (
+        <group key={i}>
+          <BoxFromTo min={[r.x0, h - 0.025, r.z0]} max={[r.x1, h, r.z1]} material={m.whiteLaminate} />
+          {[r.x0 + 0.05, r.x1 - 0.08].map((x) => (
+            <BoxFromTo key={x} min={[x, 0, r.z0 + 0.06]} max={[x + 0.03, h - 0.025, r.z1 - 0.06]} material={m.whiteLaminate} />
+          ))}
+        </group>
+      ))}
+    </>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// North wall: whiteboard + white table; decorative shelf at the eating area
+// ---------------------------------------------------------------------------
+export function NorthWallTable() {
+  const m = getMaterials()
+  const t = NORTH_TABLE
+  const w = WHITEBOARD
+  const legs: [number, number][] = [
+    [t.x0 + 0.05, t.z0 + 0.05],
+    [t.x1 - 0.05, t.z0 + 0.05],
+    [t.x0 + 0.05, t.z1 - 0.05],
+    [t.x1 - 0.05, t.z1 - 0.05],
+  ]
+  return (
+    <group>
+      <BoxFromTo min={[t.x0, t.height - 0.025, t.z0]} max={[t.x1, t.height, t.z1]} material={m.whiteLaminate} />
+      {legs.map(([x, z], i) => (
+        <mesh key={i} position={[x, (t.height - 0.025) / 2, z]} material={m.whiteLaminate} castShadow>
+          <cylinderGeometry args={[0.018, 0.018, t.height - 0.025, 10]} />
+        </mesh>
+      ))}
+      <BoxFromTo min={[w.x0, w.bottom, 0]} max={[w.x1, w.top, 0.02]} material={m.whiteLaminate} />
+    </group>
+  )
+}
+
+/** Tall open wooden shelf closing the north end of the eating area (simple boxes: frame + shelves). */
+export function DecorShelf() {
+  const m = getMaterials()
+  const s = DECOR_SHELF
+  const t = 0.03
+  const rows = 5
+  const cols = 3
+  return (
+    <group>
+      <BoxFromTo min={[s.x0, 0, s.z0]} max={[s.x0 + t, s.height, s.z1]} material={m.wood} />
+      <BoxFromTo min={[s.x1 - t, 0, s.z0]} max={[s.x1, s.height, s.z1]} material={m.wood} />
+      {Array.from({ length: rows + 1 }, (_, i) => (
+        <BoxFromTo key={i} min={[s.x0, (i * (s.height - t)) / rows, s.z0]} max={[s.x1, (i * (s.height - t)) / rows + t, s.z1]} material={m.wood} />
+      ))}
+      {Array.from({ length: cols - 1 }, (_, i) => {
+        const x = s.x0 + ((i + 1) * (s.x1 - s.x0)) / cols
+        return <BoxFromTo key={i} min={[x - t / 2, 0, s.z0]} max={[x + t / 2, s.height, s.z1]} material={m.wood} />
+      })}
+    </group>
+  )
+}
+
+/** East wall pillar and the low white cupboards either side of it. */
+export function EastCupboards() {
+  const m = getMaterials()
+  const p = EAST_PILLAR
+  return (
+    <group>
+      <BoxFromTo min={[p.x0, 0, p.z0]} max={[p.x1, CEILING_HEIGHT, p.z1]} material={m.wall} />
+      {CUPBOARD_RECTS.map((r, i) => (
+        <group key={i}>
+          <BoxFromTo min={[r.x0, 0.05, r.z0]} max={[r.x1, CUPBOARDS.height, r.z1]} material={m.whiteLaminate} />
+          <BoxFromTo min={[r.x0 + 0.02, 0, r.z0]} max={[r.x1, 0.05, r.z1]} material={m.frame} />
+        </group>
+      ))}
+    </group>
+  )
+}
+
+/** Actors studio: grey sofa and black bean bag (simple shapes; the full studio is built in Blender). */
+export function ActorsStudio() {
+  const m = getMaterials()
+  const { sofa: f, beanBag: b } = ACTORS_STUDIO
+  return (
+    <group>
+      <BoxFromTo min={[f.x0, 0.06, f.z0]} max={[f.x1, 0.45, f.z1]} material={m.officeChairFrame} />
+      <BoxFromTo min={[f.x0, 0.45, f.z0]} max={[f.x1, 0.85, f.z0 + 0.22]} material={m.officeChairFrame} />
+      <mesh position={[b.x, b.radius * 0.6, b.z]} scale={[1, 0.62, 1]} material={m.plastic} castShadow>
+        <sphereGeometry args={[b.radius, 24, 16]} />
+      </mesh>
+    </group>
+  )
+}
+
 // ---------------------------------------------------------------------------
 // Eating area: lunch counter, bar stools, fridge
 // ---------------------------------------------------------------------------
 export function EatingArea() {
   const m = getMaterials()
   const c = EATING.counter
-  const f = EATING.fridge
-  const top = EATING_AREA.counter.height
+  const k = EATING.kitchenette
+  const I = EATING_AREA.island
+  const kh = EATING_AREA.kitchenette.height
   return (
     <group>
-      {/* base cabinet + overhanging counter top */}
-      <BoxFromTo min={[c.x0 + 0.05, 0, c.z0]} max={[c.x1, top - 0.04, c.z1]} material={m.whiteLaminate} />
-      <BoxFromTo min={[c.x0 - 0.22, top - 0.04, c.z0]} max={[c.x1, top, c.z1]} material={m.wood} />
-      {/* fridge */}
-      <BoxFromTo min={[f.x0, 0, f.z0]} max={[f.x1, EATING_AREA.fridge.height, f.z1 - 0.02]} material={m.fridge} />
-      <BoxFromTo min={[f.x0 - 0.004, 1.15, f.z0 + 0.02]} max={[f.x0, 1.152, f.z1 - 0.04]} material={m.plastic} castShadow={false} />
-      <BoxFromTo min={[f.x0 - 0.03, 1.25, f.z1 - 0.12]} max={[f.x0 - 0.01, 1.6, f.z1 - 0.1]} material={m.handle} />
+      {/* white island: base + top overhanging on the stool side */}
+      <BoxFromTo min={[c.x0 + I.overhang, 0, c.z0]} max={[c.x1, I.height - 0.04, c.z1]} material={m.whiteLaminate} />
+      <BoxFromTo min={[c.x0, I.height - 0.04, c.z0]} max={[c.x1, I.height, c.z1]} material={m.marble} />
+      {/* kitchenette: dark cabinets, white top, upper cabinets */}
+      <BoxFromTo min={[k.x0, 0, k.z0]} max={[k.x1, kh - 0.03, k.z1]} material={m.monitor} />
+      <BoxFromTo min={[k.x0 - 0.02, kh - 0.03, k.z0]} max={[k.x1, kh, k.z1]} material={m.whiteLaminate} />
+      <BoxFromTo min={[k.x1 - 0.35, 1.6, k.z0]} max={[k.x1, 2.3, k.z1]} material={m.monitor} />
       {EATING.stools.map((s, i) => (
         <group key={i} position={[s.x, 0, s.z]}>
           <mesh position={[0, 0.74, 0]} material={m.wood} castShadow>

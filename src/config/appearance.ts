@@ -20,7 +20,7 @@ export const COLORS = {
   woodLight: '#c99a62',
   woodDark: '#a8723f',
   // Spacewire red
-  red: '#b0121c',
+  red: '#b3142c',
   redGroove: '#760910',
   redCushion: '#c0141f',
   logoDark: '#2a2622',
@@ -31,9 +31,10 @@ export const COLORS = {
   chairFabric: '#3b3b3d',
   tableTop: '#d8b98e',
   // Open workspace (annotated plan image)
-  greenTable: '#2f5443', // deep green table tops (office photo)
+  greenTable: '#1f5a45', // deep green table tops (sampled from the office desk video)
   whiteLaminate: '#f0efeb',
-  deskScreen: '#ece4d2', // cream desk divider panels
+  carpet: '#55585a', // Tech room carpet tiles: dark grey with green flecks (video)
+  deskScreen: '#e4e3cf', // cream frosted desk divider panels (office desk video)
   officeChair: '#c3c7cb',
   officeChairFrame: '#7f858b',
   monitor: '#1a1b1e',
@@ -43,7 +44,7 @@ export const COLORS = {
   ceilingGreen: '#5f7e67',
   acUnit: '#f3f3f1',
   blinds: '#efe7da',
-  washroomDoor: '#1e1e20',
+  washroomDoor: '#efeee9', // white washroom door (food area video)
   fridge: '#dfe1e2',
   // Light colours
   warmLight: '#ffc98a',

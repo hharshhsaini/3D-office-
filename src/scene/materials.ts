@@ -57,6 +57,7 @@ function make() {
       envMapIntensity: 0.6,
     }),
     woodFloorRepeat: WOOD_FLOOR_REPEAT,
+    carpet: new THREE.MeshStandardMaterial({ color: COLORS.carpet, roughness: 1 }),
     wall: new THREE.MeshStandardMaterial({ color: COLORS.wall, roughness: 0.92 }),
     wallGrey: new THREE.MeshStandardMaterial({ color: COLORS.wallLightGrey, roughness: 0.9 }),
     logoPanel: new THREE.MeshStandardMaterial({ color: COLORS.logoPanel, roughness: 0.85 }),

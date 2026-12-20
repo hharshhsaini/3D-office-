@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "export:layout": "node tools/export-layout.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

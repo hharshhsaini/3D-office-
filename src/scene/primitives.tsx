@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from 'react'
 import * as THREE from 'three'
-import { CEILING_HEIGHT, type Rect, type XZ } from '../config/office'
+import { CEILING_HEIGHT, type FloorKind, type Rect, type XZ } from '../config/office'
 import { getMaterials } from './materials'
 import { useSceneSettings } from './SceneSettings'
 
@@ -169,9 +169,9 @@ function useWorldUvPlane(rect: Rect, uvScale: number, cell: number) {
 }
 
 /** Floor area given in world coordinates (tiles or wood). */
-export function FloorPatch({ rect, kind }: { rect: Rect; kind: 'tile' | 'wood' }) {
+export function FloorPatch({ rect, kind }: { rect: Rect; kind: FloorKind }) {
   const m = getMaterials()
-  const material = kind === 'wood' ? m.woodFloor : m.floorTiles
+  const material = kind === 'wood' ? m.woodFloor : kind === 'carpet' ? m.carpet : m.floorTiles
   const repeat = kind === 'wood' ? m.woodFloorRepeat : m.floorTileRepeat
   const geometry = useWorldUvPlane(rect, repeat, 1)
   return <mesh geometry={geometry} material={material} receiveShadow />

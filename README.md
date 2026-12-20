@@ -7,6 +7,11 @@ Everything is real 3D geometry generated from one layout file: walls, glass cabi
 
 ![First-person view from the main entrance](docs/screenshots/01-entrance-view.jpg)
 
+> **Officeverse web app:** the company workspace (sign-in, employee profiles, daily work reports,
+> projects, founder dashboard and the 3D office integration layer) lives in
+> [`officeverse/`](officeverse/README.md). It is a separate Next.js + Supabase app; this prototype
+> and the Blender pipeline in `blender/` are unchanged.
+
 ## Run it
 
 Requires Node.js 18+ (tested with Node 22).
