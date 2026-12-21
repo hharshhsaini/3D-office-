@@ -7,6 +7,11 @@ import { Box3, BoxGeometry, Mesh as ThreeMesh, MeshStandardMaterial, SRGBColorSp
 import type { Material, Mesh, Object3D, Texture } from "three";
 import type { PlanCollider } from "@/lib/office3d/types";
 import { LoadBoundary } from "./error-boundary";
+import { addReflection, isReflectiveFloor, ReflectionPass, useFloorMirror, type ReflectionUniforms } from "./floor-reflections";
+
+// drei shares one Draco loader between every useGLTF: make the default the decoder served from
+// public/draco (copied there by npm run office:export), so no model loads it from Google's CDN
+useGLTF.setDecoderPath("/draco/");
 
 export type SceneStatus = "loading" | "loaded" | "failed";
 export type PlayerPosition = { x: number; z: number };
@@ -65,36 +70,59 @@ function doorFrame(node: Object3D): Object3D[] {
   });
 }
 
-type Lightmap = { texture: Texture; scale: number };
+type Atlas = { texture: Texture; scale: number; objects: Set<string> | null };
+/** The baked Cycles lighting: the building's atlas first, then any for the furnishings. */
+type Lightmap = Atlas[];
+type LightmapMeta = {
+  image: string;
+  scale: number;
+  uv?: number;
+  atlases?: { image: string; scale: number; objects?: string[] }[];
+};
 
-/** The baked Cycles lighting (office-lightmap.json + its image), or null if there is none. */
+/** The baked Cycles lighting (office-lightmap.json + its images), or null if there is none. */
 function useLightmap(url: string | undefined): Lightmap | null {
   const [lightmap, setLightmap] = useState<Lightmap | null>(null);
   useEffect(() => {
     if (!url) return;
     let cancelled = false;
-    let loaded: Texture | null = null;
+    const loaded: Texture[] = [];
+    const base = new URL(url, window.location.href);
+    const loader = new TextureLoader();
     fetch(url)
-      .then((r) => (r.ok ? (r.json() as Promise<{ image: string; scale: number; uv?: number }>) : null))
-      .then((meta) => {
+      .then((r) => (r.ok ? (r.json() as Promise<LightmapMeta>) : null))
+      .then(async (meta) => {
         if (!meta || cancelled) return;
-        new TextureLoader().load(new URL(meta.image, new URL(url, window.location.href)).href, (texture) => {
-          if (cancelled) return texture.dispose();
-          // glTF convention (no flip), second UV set, stored as sRGB 8-bit
-          texture.flipY = false;
-          texture.channel = meta.uv ?? 1;
-          texture.colorSpace = SRGBColorSpace;
-          loaded = texture;
-          setLightmap({ texture, scale: meta.scale });
-        });
+        const list = meta.atlases?.length ? meta.atlases : [{ image: meta.image, scale: meta.scale }];
+        const atlases = await Promise.all(
+          list.map(async (a): Promise<Atlas> => {
+            const texture = await loader.loadAsync(new URL(a.image, base).href);
+            loaded.push(texture);
+            // glTF convention (no flip), second UV set, stored as sRGB 8-bit
+            texture.flipY = false;
+            texture.channel = meta.uv ?? 1;
+            texture.colorSpace = SRGBColorSpace;
+            return { texture, scale: a.scale, objects: "objects" in a && a.objects ? new Set(a.objects) : null };
+          }),
+        );
+        if (!cancelled) setLightmap(atlases);
       })
       .catch(() => {});
     return () => {
       cancelled = true;
-      loaded?.dispose();
+      for (const t of loaded) t.dispose();
     };
   }, [url]);
   return lightmap;
+}
+
+/** The atlas an object's light is in: the one that names it (or one of its parents), else the first. */
+function atlasFor(mesh: Object3D, lightmap: Lightmap): Atlas {
+  for (let o: Object3D | null = mesh; o; o = o.parent) {
+    const hit = lightmap.find((a) => a.objects?.has(o!.name));
+    if (hit) return hit;
+  }
+  return lightmap[0];
 }
 
 /** Brightness of the baked light, matched against office.blend's own Cycles renders. */
@@ -105,37 +133,45 @@ function glows(m: MeshStandardMaterial) {
 }
 
 /**
- * Light every baked surface (meshes with the second, lightmap UV set) from the lightmap. The
- * stored image is lighting / scale and three.js multiplies it by albedo / pi, hence the
- * intensity. Glass, film and glowing materials keep their own look; materials shared with
- * unbaked meshes are cloned, so those stay as they were.
+ * Light every baked surface (meshes with the second, lightmap UV set) from the lightmap, and
+ * let the floors mirror the room when reflections are on. The stored image is lighting / scale
+ * and three.js multiplies it by albedo / pi, hence the intensity. Glass, film and glowing
+ * materials keep their own look; materials are cloned, so meshes sharing them that need
+ * neither stay as they were. One effect does both, so the two never undo each other's copies.
  */
-function useBakedLighting(scene: Object3D, lightmap: Lightmap | null) {
+function useSurfaceMaterials(scene: Object3D, lightmap: Lightmap | null, reflection: ReflectionUniforms | null) {
   const root = useThree((s) => s.scene);
   useEffect(() => {
-    if (!lightmap) return;
-    const clones = new Map<Material, Material>();
+    if (!lightmap && !reflection) return;
+    const clones = new Map<string, Material>();
     const swapped: [Mesh, Material | Material[]][] = [];
     scene.traverse((o) => {
       const mesh = o as Mesh;
-      if (!mesh.isMesh || !mesh.geometry.getAttribute("uv1")) return;
+      if (!mesh.isMesh) return;
+      const atlas = lightmap?.length && mesh.geometry.getAttribute("uv1") ? atlasFor(mesh, lightmap) : null;
+      const bake = Boolean(atlas);
+      const reflect = Boolean(reflection && isReflectiveFloor(mesh));
+      if (!bake && !reflect) return;
       const list = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
       const next = list.map((m) => {
         if (!(m instanceof MeshStandardMaterial) || m.transparent || glows(m)) return m;
-        let baked = clones.get(m);
-        if (!baked) {
-          const copy = m.clone();
-          copy.lightMap = lightmap.texture;
-          copy.lightMapIntensity = Math.PI * lightmap.scale * LIGHTMAP_EXPOSURE;
-          // the baked light already includes the room: keep only a hint of reflections. (The
-          // environment is set on the material itself: with only scene.environment, three.js
-          // uses the scene's intensity and ignores the material's.)
-          copy.envMap = root.environment;
-          copy.envMapIntensity = 0.05;
-          baked = copy;
-          clones.set(m, baked);
+        const key = `${m.uuid}:${atlas ? lightmap!.indexOf(atlas) : -1}:${reflect}`;
+        let copy = clones.get(key) as MeshStandardMaterial | undefined;
+        if (!copy) {
+          copy = m.clone();
+          if (atlas) {
+            copy.lightMap = atlas.texture;
+            copy.lightMapIntensity = Math.PI * atlas.scale * LIGHTMAP_EXPOSURE;
+            // the baked light already includes the room: keep only a hint of reflections. (The
+            // environment is set on the material itself: with only scene.environment, three.js
+            // uses the scene's intensity and ignores the material's.)
+            copy.envMap = root.environment;
+            copy.envMapIntensity = 0.05;
+          }
+          if (reflect && reflection) addReflection(copy, reflection);
+          clones.set(key, copy);
         }
-        return baked;
+        return copy;
       });
       swapped.push([mesh, mesh.material]);
       mesh.material = Array.isArray(mesh.material) ? next : next[0];
@@ -144,7 +180,7 @@ function useBakedLighting(scene: Object3D, lightmap: Lightmap | null) {
       for (const [mesh, original] of swapped) mesh.material = original;
       for (const m of clones.values()) m.dispose();
     };
-  }, [scene, lightmap, root]);
+  }, [scene, lightmap, reflection, root]);
 }
 
 function OfficeGlb({
@@ -153,14 +189,17 @@ function OfficeGlb({
   onDoors,
   lightmapUrl,
   onLightmap,
+  reflections,
 }: {
   url: string;
   player?: RefObject<PlayerPosition>;
   onDoors?: (doors: DoorBlocker[]) => void;
   lightmapUrl?: string;
   onLightmap?: (baked: boolean) => void;
+  reflections?: boolean;
 }) {
-  const gltf = useGLTF(url);
+  // the office's geometry is Draco-compressed (decoder: public/draco, see above)
+  const gltf = useGLTF(url, "/draco/");
   const gl = useThree((s) => s.gl);
   const scene = useMemo(() => {
     const anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy());
@@ -181,7 +220,8 @@ function OfficeGlb({
   }, [gltf.scene, gl]);
 
   const lightmap = useLightmap(lightmapUrl);
-  useBakedLighting(scene, lightmap);
+  const mirror = useFloorMirror(Boolean(reflections));
+  useSurfaceMaterials(scene, lightmap, mirror?.uniforms ?? null);
   useEffect(() => onLightmap?.(Boolean(lightmap)), [lightmap, onLightmap]);
 
   const doors = useRef<Door[]>([]);
@@ -246,7 +286,12 @@ function OfficeGlb({
     }
   });
 
-  return <primitive object={scene} />;
+  return (
+    <>
+      <primitive object={scene} />
+      {mirror ? <ReflectionPass scene={scene} mirror={mirror} /> : null}
+    </>
+  );
 }
 
 /**
@@ -261,6 +306,7 @@ export function SceneSource({
   onDoors,
   lightmapUrl,
   onLightmap,
+  reflections,
 }: {
   url: string;
   onStatus: (s: SceneStatus) => void;
@@ -269,6 +315,8 @@ export function SceneSource({
   lightmapUrl?: string;
   /** whether the office is lit by the baked lightmap (then the live lights step back) */
   onLightmap?: (baked: boolean) => void;
+  /** glossy floors that mirror the room (one extra render a frame: "high" graphics only) */
+  reflections?: boolean;
 }) {
   return (
     <LoadBoundary
@@ -281,7 +329,7 @@ export function SceneSource({
       }
     >
       <Suspense fallback={<StatusReporter status="loading" onStatus={onStatus} />}>
-        <OfficeGlb url={url} player={player} onDoors={onDoors} lightmapUrl={lightmapUrl} onLightmap={onLightmap} />
+        <OfficeGlb url={url} player={player} onDoors={onDoors} lightmapUrl={lightmapUrl} onLightmap={onLightmap} reflections={reflections} />
         <StatusReporter status="loaded" onStatus={onStatus} />
       </Suspense>
     </LoadBoundary>

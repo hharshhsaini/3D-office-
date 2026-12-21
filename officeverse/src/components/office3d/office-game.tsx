@@ -185,6 +185,7 @@ export default function OfficeGame({ config, avatars, roster, focusId, viewer, t
           onDoors={trackDoors}
           lightmapUrl={config.lightmapUrl}
           onLightmap={setBaked}
+          reflections={quality === "high"}
         />
         <AvatarLayer avatars={avatars} selectedId={selected} nearbyId={nearby} onSelect={setSelected} />
         {fixedView ? <FixedCamera view={fixedView} /> : null}
