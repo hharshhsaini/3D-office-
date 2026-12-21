@@ -26,6 +26,8 @@ import avatar_pose as ap  # noqa: E402
 SRC = os.path.join(ROOT, "avatars")
 OUT = os.path.join(ROOT, "officeverse", "public", "avatars", "seated")
 MAX_TEXTURE = 1024
+# faces are what people look at: their colour map keeps 2048 px (body, hair and normal maps 1024)
+MAX_FACE_TEXTURE = 2048
 
 # Microsoft Rocketbox avatars (MIT licence, github.com/microsoft/Microsoft-Rocketbox), only
 # everyday clothes as the client asked: shirts, t-shirts, sweaters, hoodies and casual jackets
@@ -66,8 +68,9 @@ def build_avatar(spec):
         bpy.context.scene.collection.objects.link(ob)
         objects.append((ob, mats))
     for img in bpy.data.images:
-        if img.size[0] > MAX_TEXTURE:
-            img.scale(MAX_TEXTURE, MAX_TEXTURE * img.size[1] // img.size[0])
+        limit = MAX_FACE_TEXTURE if "head_color" in os.path.basename(img.filepath).lower() else MAX_TEXTURE
+        if img.size[0] > limit:
+            img.scale(limit, limit * img.size[1] // img.size[0])
     return objects
 
 

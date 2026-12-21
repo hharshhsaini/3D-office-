@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
+import { useProgress } from "@react-three/drei";
 import * as THREE from "three";
 import { FullScreenQuad } from "three/examples/jsm/postprocessing/Pass.js";
 import { HorizontalBlurShader } from "three/examples/jsm/shaders/HorizontalBlurShader.js";
@@ -48,6 +49,95 @@ export function CharacterProbe({ target, intensity = 1 }: { target: RefObject<TH
     capture(state.current, probe, gl, scene, o, where, clock.elapsedTime, intensity);
   }, -1);
   return null;
+}
+
+/**
+ * The same idea for someone sitting still: their seat never moves, so the office around it is
+ * captured once (and again after anything finishes loading, such as the lightmaps), with the
+ * person hidden so they don't light themselves. Their clothes and skin then pick up the baked
+ * light of that spot: the window beside them, the wood under the desk, the shade of the screens.
+ */
+export function SeatProbe({ target, height = 1.0, intensity = 1 }: { target: RefObject<THREE.Object3D | null>; height?: number; intensity?: number }) {
+  const gl = useThree((s) => s.gl);
+  const scene = useThree((s) => s.scene);
+  const seat = useMemo(() => new SeatLight(), []);
+  useEffect(() => () => seat.dispose(), [seat]);
+  useFrame(({ clock }) => {
+    const o = target.current;
+    if (o) seat.update(gl, scene, o, height, intensity, useProgress.getState().active, clock.elapsedTime);
+  }, -1);
+  return null;
+}
+
+class SeatLight {
+  private env: THREE.WebGLRenderTarget | null = null;
+  private quietSince = -1;
+  private captures = 0;
+  private readonly at = new THREE.Vector3();
+
+  update(gl: THREE.WebGLRenderer, scene: THREE.Scene, person: THREE.Object3D, height: number, intensity: number, loading: boolean, now: number) {
+    if (loading) {
+      // something new is coming in (the office, its lightmaps, a model): look again once it has
+      this.quietSince = -1;
+      this.captures = 0;
+      return;
+    }
+    if (this.quietSince < 0) this.quietSince = now;
+    // once when the scene settles (materials swap in a frame or two after loading), once more later
+    const due = this.captures === 0 ? 0.6 : this.captures === 1 ? 4 : Infinity;
+    if (now - this.quietSince < due) return;
+    if (!hasMeshes(person)) return;
+    this.captures++;
+    this.capture(gl, scene, person, height);
+    applyEnv(person, this.env!.texture, intensity);
+  }
+
+  private capture(gl: THREE.WebGLRenderer, scene: THREE.Scene, person: THREE.Object3D, height: number) {
+    const cube = new THREE.WebGLCubeRenderTarget(64, { type: THREE.HalfFloatType });
+    const camera = new THREE.CubeCamera(0.12, 60, cube);
+    const pmrem = new THREE.PMREMGenerator(gl);
+    person.getWorldPosition(this.at);
+    camera.position.set(this.at.x, height, this.at.z);
+    const shown = person.visible;
+    person.visible = false;
+    camera.update(gl, scene);
+    person.visible = shown;
+    // a fresh generator can't write into an earlier one's target: make a new one, drop the old
+    const env = pmrem.fromCubemap(cube.texture);
+    this.env?.dispose();
+    this.env = env;
+    pmrem.dispose();
+    cube.dispose();
+  }
+
+  dispose() {
+    this.env?.dispose();
+    this.env = null;
+  }
+}
+
+function hasMeshes(o: THREE.Object3D) {
+  let found = false;
+  o.traverse((c) => {
+    if ((c as THREE.Mesh).isMesh && ((c as THREE.Mesh).material as THREE.MeshStandardMaterial).isMeshStandardMaterial) found = true;
+  });
+  return found;
+}
+
+function applyEnv(o: THREE.Object3D, env: THREE.Texture, intensity: number) {
+  o.traverse((obj) => {
+    const mesh = obj as THREE.Mesh;
+    if (!mesh.isMesh || mesh.userData.ground) return;
+    for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      const std = m as THREE.MeshStandardMaterial;
+      if (!std.isMeshStandardMaterial) continue;
+      if (std.envMap !== env) {
+        std.envMap = env;
+        std.needsUpdate = true;
+      }
+      std.envMapIntensity = intensity;
+    }
+  });
 }
 
 type Probe = { cube: THREE.WebGLCubeRenderTarget; camera: THREE.CubeCamera; pmrem: THREE.PMREMGenerator };
