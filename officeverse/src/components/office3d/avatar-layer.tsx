@@ -1,8 +1,10 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import type { ThreeEvent } from "@react-three/fiber";
+import type { Group } from "three";
 import type { AvatarPlacement } from "@/lib/office3d/types";
+import { SeatProbe } from "./character-look";
 import { CharacterModel } from "./character-model";
 import { LoadBoundary } from "./error-boundary";
 import { Mannequin } from "./mannequin";
@@ -35,6 +37,7 @@ function Avatar({
 }) {
   const [hovered, setHovered] = useState(false);
   const [failed, setFailed] = useState(false);
+  const person = useRef<Group>(null);
   const color = placement.label.color ?? "#5ee6c8";
   const [rx, ry, rz] = placement.rotationDeg;
   const highlighted = selected || hovered || nearby;
@@ -51,6 +54,7 @@ function Avatar({
   return (
     <group position={placement.position}>
       <group
+        ref={person}
         rotation={[rx * DEG, ry * DEG, rz * DEG]}
         scale={placement.scale}
         onClick={handleClick}
@@ -75,6 +79,8 @@ function Avatar({
           <Placeholder color={color} />
         )}
       </group>
+      {/* lit by the office's own (baked) light at this spot; chest height when seated */}
+      <SeatProbe target={person} height={placement.seated ? 1.0 : 1.2} />
       {/* interaction ring: shows who the founder is close enough to, or hovering */}
       <mesh position={[0, 0.015, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[0.36, highlighted ? 0.48 : 0.41, 48]} />

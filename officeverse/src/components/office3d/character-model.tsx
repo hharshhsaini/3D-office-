@@ -21,6 +21,8 @@ export function CharacterModel({ url, clip, motion }: { url: string; clip?: stri
     copy.traverse((o) => {
       const mesh = o as Mesh;
       if (!mesh.isMesh) return;
+      // materials of their own: each person is lit by the light where they are (SeatProbe)
+      mesh.material = Array.isArray(mesh.material) ? mesh.material.map((m) => m.clone()) : mesh.material.clone();
       for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
         if (m.transparent && "map" in m && m.map) {
           m.alphaTest = 0.5;
