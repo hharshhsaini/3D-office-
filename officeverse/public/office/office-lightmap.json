@@ -1,18 +1,18 @@
 {
   "image": "office-lightmap.webp",
-  "scale": 5.735490942702348,
+  "scale": 5.557840994469832,
   "uv": 1,
   "samples": 160,
   "atlases": [
     {
       "image": "office-lightmap.webp",
       "size": 4096,
-      "scale": 5.735490942702348
+      "scale": 5.557840994469832
     },
     {
       "image": "office-lightmap-props.webp",
       "size": 4096,
-      "scale": 1.676009996907683,
+      "scale": 1.66743590608414,
       "objects": [
         "Backpacks",
         "Ceiling_SpherePendants",
@@ -62,6 +62,8 @@
         "Chair_044",
         "Chair_045",
         "Chair_046",
+        "Chair_047",
+        "Chair_048",
         "Decor_Items",
         "Founders_Fixtures",
         "Founders_GlassWriting",

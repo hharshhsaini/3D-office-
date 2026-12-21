@@ -641,14 +641,19 @@ export const BENCH = { seatWidth: 0.78, deskDepth: 0.6, height: 0.75 }
 /**
  * Central planter workstation (client videos): raised white planter box, long axis east-west, green tables
  * on all four sides, between the bench rows (a little towards the cabins) with wide walkways all round.
- * Seats: 4 on each long side (north, south), 2 at each end.
+ * Seats: 4 on each long side (north, south), 3 at each end.
  */
 export const PLANTER_WORKSTATION = {
   planter: { x0: 8.425, x1: 10.625, z0: 4.6, z1: 5.8, rimHeight: 1.05, rimWidth: 0.06 },
   /** table depth on each side of the planter */
   tables: { north: 0.6, south: 0.6, west: 0.6, east: 0.6 },
   /** chairs per side */
-  chairs: { north: 4, south: 4, west: 2, east: 2 },
+  chairs: { north: 4, south: 4, west: 3, east: 3 },
+  /**
+   * centre-to-centre spacing of the long-side chairs (north, south), kept together around the middle: with 3 chairs
+   * at each end, monitors spread over the whole long side would run into the end monitors at the corners
+   */
+  longSeatPitch: 0.78,
 }
 
 /**

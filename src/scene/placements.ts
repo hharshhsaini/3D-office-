@@ -72,6 +72,13 @@ function spread(a: number, b: number, n: number) {
   return Array.from({ length: n }, (_, i) => a + ((b - a) * (i + 0.5)) / n)
 }
 
+/** n seats `pitch` apart, centred between a and b (or spread over a..b when they don't fit) */
+function centred(a: number, b: number, n: number, pitch: number) {
+  if (n * pitch > b - a) return spread(a, b, n)
+  const mid = (a + b) / 2
+  return Array.from({ length: n }, (_, i) => mid + (i - (n - 1) / 2) * pitch)
+}
+
 function planterSeats() {
   const T = PLANTER_TABLES
   const seats: { chair: Placement; monitor: Placement }[] = []
@@ -79,9 +86,9 @@ function planterSeats() {
     seats.push({ chair: { x: T.x0 - CHAIR_OFFSET, z, facingDeg: -90 }, monitor: { x: T.x0 + 0.2, z, facingDeg: 90 } })
   for (const z of spread(T.z0, T.z1, P.chairs.east))
     seats.push({ chair: { x: T.x1 + CHAIR_OFFSET, z, facingDeg: 90 }, monitor: { x: T.x1 - 0.2, z, facingDeg: -90 } })
-  for (const x of spread(T.x0, T.x1, P.chairs.north))
+  for (const x of centred(T.x0, T.x1, P.chairs.north, P.longSeatPitch))
     seats.push({ chair: { x, z: T.z0 - CHAIR_OFFSET, facingDeg: 180 }, monitor: { x, z: T.z0 + 0.18, facingDeg: 0 } })
-  for (const x of spread(T.x0, T.x1, P.chairs.south))
+  for (const x of centred(T.x0, T.x1, P.chairs.south, P.longSeatPitch))
     seats.push({ chair: { x, z: T.z1 + CHAIR_OFFSET, facingDeg: 0 }, monitor: { x, z: T.z1 - 0.25, facingDeg: 180 } })
   return seats
 }
