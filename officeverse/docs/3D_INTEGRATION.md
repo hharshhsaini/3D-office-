@@ -54,9 +54,12 @@ npm run office:export -- --lightmap 2048 --samples 64   # quicker test bake
 - `blender/export_glb.py --lightmap` gives every big, still, opaque surface (walls, floors,
   ceilings, desks, cupboards: 104 of the 196 objects) a second "Lightmap" UV set packed into one
   atlas, and bakes Cycles' diffuse light (lamps, daylight, bounces, shadows; no surface colour)
-  into it. Glass, windows, the moving doors, lamps and dense small things (chairs, plants,
-  pendants) are left out. It writes `public/office/office-lightmap.webp` (light ÷ scale, sRGB)
-  and `office-lightmap.json` (the scale).
+  into it. The still furnishings (chairs, plants, bean bags, monitors, pendants: dense small
+  things that would crowd that atlas) get a second atlas of their own; glass, windows, the
+  moving doors and glowing lamps stay live. It writes `public/office/office-lightmap.webp`
+  (the building), `office-lightmap-props.webp` (chairs, plants, bean bags, monitors, pendants;
+  light ÷ scale, sRGB) and `office-lightmap.json` (each atlas's scale, and which objects use the
+  second one).
 - `scene-source.tsx` applies it to the meshes that carry the second UV set (lightMap ×
   π × scale, so albedo × light matches Cycles), and with a lightmap present the live lights step
   back: the room environment only lights the unbaked things and adds faint reflections. AgX tone

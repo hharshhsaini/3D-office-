@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { AlertTriangle, ExternalLink, Link2, ListChecks, Paperclip, Sunrise } from "lucide-react";
+import { AlertTriangle, ExternalLink, Link2, ListChecks, Sunrise } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { ReportHealthBadge, ReportStatusBadge, TaskStatusBadge } from "@/components/ui/status-badges";
 import { formatDateTime, formatDay, formatMinutes } from "@/lib/dates";
 import { AttachmentList } from "./attachments-panel";
 import type { EditorReport } from "./types";
+import { LinkedText } from "@/components/ui/linked-text";
 
 export type ReportPerson = { id: string; full_name: string; job_title: string | null; avatarUrl: string | null };
 
@@ -52,12 +53,20 @@ export function ReportView({
       </Card>
 
       <Card>
-        <CardHeader title="Work completed" />
-        <CardBody>
-          {report.summary ? <p className="whitespace-pre-wrap text-sm leading-relaxed text-ink-200">{report.summary}</p> : <p className="text-sm text-ink-500">No summary written.</p>}
+        <CardBody className="space-y-4">
+          {report.summary ? (
+            <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-ink-200">
+              <LinkedText text={report.summary} />
+            </p>
+          ) : (
+            <p className="text-sm text-ink-500">No message.</p>
+          )}
+          {report.attachments.length ? <AttachmentList items={report.attachments} /> : null}
         </CardBody>
       </Card>
 
+      {/* older reports may have tasks, blockers, a plan or links: shown only when they do */}
+      {report.tasks.length ? (
       <Card>
         <CardHeader
           title="Tasks"
@@ -65,9 +74,7 @@ export function ReportView({
           description={report.tasks.length ? `${report.tasks.length} task${report.tasks.length === 1 ? "" : "s"}${totalMinutes ? ` · ${formatMinutes(totalMinutes)} logged` : ""}` : undefined}
         />
         <CardBody>
-          {report.tasks.length === 0 ? (
-            <p className="text-sm text-ink-500">No tasks recorded in this report.</p>
-          ) : (
+          {(
             <ul className="divide-y divide-ink-800">
               {report.tasks.map((t) => (
                 <li key={t.id} className="py-3 first:pt-0 last:pb-0">
@@ -93,48 +100,39 @@ export function ReportView({
           )}
         </CardBody>
       </Card>
-
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card className={report.blockers ? "border-bad/40" : undefined}>
-          <CardHeader title="Blockers or challenges" icon={<AlertTriangle className="size-4" />} />
+      ) : null}
+      {report.blockers ? (
+        <Card>
+          <CardHeader title="Blockers" icon={<AlertTriangle className="size-4" />} />
           <CardBody>
-            {report.blockers ? <p className="whitespace-pre-wrap text-sm text-ink-200">{report.blockers}</p> : <p className="text-sm text-ink-500">None reported.</p>}
+            <p className="whitespace-pre-wrap text-sm text-ink-200">{report.blockers}</p>
           </CardBody>
         </Card>
+      ) : null}
+      {report.plan_tomorrow ? (
         <Card>
           <CardHeader title="Plan for tomorrow" icon={<Sunrise className="size-4" />} />
           <CardBody>
-            {report.plan_tomorrow ? <p className="whitespace-pre-wrap text-sm text-ink-200">{report.plan_tomorrow}</p> : <p className="text-sm text-ink-500">Not written.</p>}
+            <p className="whitespace-pre-wrap text-sm text-ink-200">{report.plan_tomorrow}</p>
           </CardBody>
         </Card>
-      </div>
-
-      <div className="grid gap-6 lg:grid-cols-2">
+      ) : null}
+      {report.links.length ? (
         <Card>
           <CardHeader title="Links" icon={<Link2 className="size-4" />} />
           <CardBody>
-            {report.links.length ? (
-              <ul className="space-y-1.5">
-                {report.links.map((l) => (
-                  <li key={l} className="truncate">
-                    <a href={l} target="_blank" rel="noreferrer" className="text-sm text-accent hover:underline">
-                      {l}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-sm text-ink-500">No links.</p>
-            )}
+            <ul className="space-y-1.5">
+              {report.links.map((l) => (
+                <li key={l} className="truncate">
+                  <a href={l} target="_blank" rel="noreferrer" className="text-sm text-accent hover:underline">
+                    {l}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </CardBody>
         </Card>
-        <Card>
-          <CardHeader title="Attachments" icon={<Paperclip className="size-4" />} />
-          <CardBody>
-            <AttachmentList items={report.attachments} />
-          </CardBody>
-        </Card>
-      </div>
+      ) : null}
     </div>
   );
 }

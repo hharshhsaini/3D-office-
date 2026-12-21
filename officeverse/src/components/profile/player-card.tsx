@@ -9,6 +9,7 @@ import { ProjectStatusBadge, ReportHealthBadge, TaskStatusBadge } from "@/compon
 import { formatDay } from "@/lib/dates";
 import { ROLE_LABEL } from "@/lib/labels";
 import type { PlayerCardData, PlayerTask } from "./player-card-types";
+import { LinkedText } from "@/components/ui/linked-text";
 
 function Section({ title, icon, children, className }: { title: string; icon: ReactNode; children: ReactNode; className?: string }) {
   return (
@@ -113,7 +114,7 @@ export function PlayerCard({ data, variant = "page" }: { data: PlayerCardData; v
             {data.todayReport.status === "submitted" ? <Badge tone="ok">Report submitted</Badge> : <Badge tone="info">Draft · not submitted</Badge>}
             <ReportHealthBadge status={data.todayReport.overall} />
           </div>
-          {data.todayReport.summary ? <p className="whitespace-pre-wrap text-sm leading-relaxed text-ink-200">{data.todayReport.summary}</p> : <p className="text-sm text-ink-500">No summary written.</p>}
+          {data.todayReport.summary ? <p className="whitespace-pre-wrap text-sm leading-relaxed text-ink-200"><LinkedText text={data.todayReport.summary} /></p> : <p className="text-sm text-ink-500">No message.</p>}
           <Link href={`/daily/${data.todayReport.id}`} className="inline-block text-xs text-accent hover:underline">
             Open full report
           </Link>

@@ -80,7 +80,7 @@ export default async function DashboardPage() {
               <p className="text-sm text-ink-400">
                 {todayReport
                   ? `${todayReport.work_tasks.length} task${todayReport.work_tasks.length === 1 ? "" : "s"} · updated ${timeAgo(todayReport.updated_at)}`
-                  : "What you worked on, what's blocked, what's next."}
+                  : "A short message about your day, with links or files."}
               </p>
             </div>
             <LinkButton href={mode.mode === "locked" && todayReport ? `/daily/${todayReport.id}` : "/daily"}>

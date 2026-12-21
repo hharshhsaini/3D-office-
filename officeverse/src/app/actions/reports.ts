@@ -20,7 +20,7 @@ function revalidateReports() {
 
 /** Saves the whole report (header + tasks) in one database transaction. */
 export async function saveDailyReport(input: ReportInput): Promise<SaveReportResult> {
-  await requireActiveViewer();
+  const viewer = await requireActiveViewer();
   const parsed = reportSchema.safeParse(input);
   if (!parsed.success) {
     return {
@@ -30,11 +30,21 @@ export async function saveDailyReport(input: ReportInput): Promise<SaveReportRes
     };
   }
   const r = parsed.data;
+  const supabase = await createClient();
   if (r.submit && !r.summary && r.tasks.length === 0 && r.overall_status !== "day_off") {
-    return { ok: false, message: "Add a summary or at least one task before submitting (or mark the day as a day off)." };
+    // a report can be just files (a screenshot of the day's work)
+    const { data: existing } = await supabase
+      .from("daily_reports")
+      .select("id")
+      .eq("employee_id", viewer.userId)
+      .eq("report_date", r.report_date)
+      .maybeSingle();
+    const { count } = existing
+      ? await supabase.from("report_attachments").select("id", { count: "exact", head: true }).eq("report_id", existing.id)
+      : { count: 0 };
+    if (!count) return { ok: false, message: "Write a message or attach a file before submitting." };
   }
 
-  const supabase = await createClient();
   const { data, error } = await supabase.rpc("save_daily_report", {
     p_report_date: r.report_date,
     p_summary: r.summary,

@@ -41,15 +41,24 @@ if (!blender) {
 mkdirSync(outDir, { recursive: true })
 const glb = join(outDir, 'office.glb')
 // extra flags (--lightmap [size], --samples N, --cpu) go straight to export_glb.py
-const run = spawnSync(blender, ['-b', blend, '--python', script, '--', glb, ...process.argv.slice(2)], { stdio: 'inherit' })
+// --draco: the app's copy has compressed geometry; office.raw.glb (plain) is measured below, then removed
+const raw = join(outDir, 'office.raw.glb')
+const run = spawnSync(blender, ['-b', blend, '--python', script, '--', glb, '--draco', ...process.argv.slice(2)], { stdio: 'inherit' })
 if (run.status !== 0 || !existsSync(glb)) {
   console.error('Blender export failed.')
   process.exit(run.status || 1)
 }
 copyFileSync(layout, join(outDir, 'office-layout.json'))
 // furniture collision, measured from the new geometry
-const collision = buildCollision(glb)
+const collision = buildCollision(raw)
 writeFileSync(join(outDir, 'office-collision.json'), JSON.stringify(collision))
+unlinkSync(raw)
+// the Draco decoder three.js ships, served next to the app (no CDN)
+const draco = join(root, 'public', 'draco')
+mkdirSync(draco, { recursive: true })
+for (const f of ['draco_decoder.wasm', 'draco_wasm_wrapper.js', 'draco_decoder.js']) {
+  copyFileSync(join(root, 'node_modules', 'three', 'examples', 'jsm', 'libs', 'draco', 'gltf', f), join(draco, f))
+}
 console.log(`office-collision.json: ${collision.boxes.length} furniture boxes from ${collision.names.length} objects`)
 const lightmap = join(outDir, 'office-lightmap.webp')
 if (process.argv.includes('--lightmap')) {
@@ -57,5 +66,5 @@ if (process.argv.includes('--lightmap')) {
 } else {
   console.log(`office.glb ${(statSync(glb).size / 1e6).toFixed(1)} MB and office-layout.json are in public/office/`)
   // an old lightmap would no longer match the new geometry
-  for (const f of ['office-lightmap.webp', 'office-lightmap.json']) if (existsSync(join(outDir, f))) unlinkSync(join(outDir, f))
+  for (const f of ['office-lightmap.webp', 'office-lightmap-props.webp', 'office-lightmap.json']) if (existsSync(join(outDir, f))) unlinkSync(join(outDir, f))
 }

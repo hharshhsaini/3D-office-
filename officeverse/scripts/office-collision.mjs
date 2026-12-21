@@ -46,6 +46,9 @@ const FURNITURE = [
 
 export function buildCollision(glbPath) {
   const { json, bin } = readGlb(glbPath)
+  if (json.extensionsUsed?.includes('KHR_draco_mesh_compression')) {
+    throw new Error(`${glbPath} has Draco-compressed geometry; run npm run office:export (it measures the uncompressed copy)`)
+  }
   const names = []
   const boxes = []
   for (const { node, matrix } of meshNodes(json)) {

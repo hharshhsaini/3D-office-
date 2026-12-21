@@ -1,15 +1,9 @@
-"use client";
-
-import { useRef, useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
-import { FileText, LoaderCircle, Paperclip, Trash2 } from "lucide-react";
-import { addReportAttachment, removeReportAttachment } from "@/app/actions/reports";
-import { Button } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/client";
+import { FileText, Trash2 } from "lucide-react";
 import type { EditorAttachment } from "./types";
 
-const MAX_BYTES = 20 * 1024 * 1024;
-const ACCEPT = [
+/** Uploads go straight from the browser to "<user>/<report>/..." in the private bucket (see ReportEditor). */
+export const MAX_ATTACHMENT_BYTES = 20 * 1024 * 1024;
+export const ACCEPT_ATTACHMENTS = [
   "image/jpeg",
   "image/png",
   "image/webp",
@@ -74,78 +68,5 @@ export function AttachmentList({ items, onRemove, busy }: { items: EditorAttachm
         );
       })}
     </ul>
-  );
-}
-
-/** Uploads straight to "<user>/<report>/..." in the private bucket, then records the file. */
-export function AttachmentsPanel({
-  userId,
-  reportId,
-  items,
-  editable,
-}: {
-  userId: string;
-  reportId: string | null;
-  items: EditorAttachment[];
-  editable: boolean;
-}) {
-  const input = useRef<HTMLInputElement>(null);
-  const router = useRouter();
-  const [error, setError] = useState<string | null>(null);
-  const [busy, startTransition] = useTransition();
-
-  if (!reportId) return <p className="text-sm text-ink-500">Save a draft first, then you can attach screenshots and files.</p>;
-
-  function upload(files: FileList | null) {
-    if (!files?.length || !reportId) return;
-    setError(null);
-    const list = Array.from(files);
-    const bad = list.find((f) => !ACCEPT.includes(f.type) || f.size > MAX_BYTES);
-    if (bad) return setError(`${bad.name}: use images, PDF, Office files, text, zip or video up to 20 MB.`);
-    startTransition(async () => {
-      const supabase = createClient();
-      for (const file of list) {
-        const safeName = file.name.replace(/[^\w.\-]+/g, "_").slice(-120) || "file";
-        const path = `${userId}/${reportId}/${crypto.randomUUID()}-${safeName}`;
-        const { error: uploadError } = await supabase.storage.from("report-attachments").upload(path, file, { contentType: file.type });
-        if (uploadError) {
-          setError(`Could not upload ${file.name}.`);
-          continue;
-        }
-        const res = await addReportAttachment({ reportId, path, fileName: file.name.slice(0, 255), mimeType: file.type, size: file.size });
-        if (!res.ok) setError(res.message ?? `Could not attach ${file.name}.`);
-      }
-      if (input.current) input.current.value = "";
-      router.refresh();
-    });
-  }
-
-  function remove(id: string) {
-    startTransition(async () => {
-      const res = await removeReportAttachment(id);
-      if (!res.ok) setError(res.message ?? "Could not remove the file.");
-      router.refresh();
-    });
-  }
-
-  return (
-    <div className="space-y-3">
-      <AttachmentList items={items} onRemove={editable ? remove : undefined} busy={busy} />
-      {editable ? (
-        <div className="flex flex-wrap items-center gap-3">
-          <Button type="button" variant="secondary" size="sm" disabled={busy} onClick={() => input.current?.click()}>
-            {busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden /> : <Paperclip className="size-4" aria-hidden />}
-            Attach files
-          </Button>
-          <span className="text-xs text-ink-500">Screenshots, PDFs, Office files, zip or short videos · max 20 MB each</span>
-          <input ref={input} type="file" multiple accept={ACCEPT.join(",")} className="hidden" onChange={(e) => upload(e.target.files)} />
-        </div>
-      ) : null}
-      {error ? (
-        <p className="text-xs text-bad" role="alert">
-          {error}
-        </p>
-      ) : null}
-    </div>
   );
 }
