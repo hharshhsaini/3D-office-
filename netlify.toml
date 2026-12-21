@@ -1,0 +1,10 @@
+# Netlify builds the Next.js app in officeverse/ (the repo root holds the older Vite prototype).
+# Paths below are relative to `base`. Netlify detects Next.js there and adds its runtime itself.
+[build]
+  base = "officeverse"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Next.js 16 needs Node 20.9 or newer
+  NODE_VERSION = "22"
